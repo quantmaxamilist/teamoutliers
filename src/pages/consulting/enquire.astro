@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/page/PageHero.astro';
+import SubNav from '../../components/page/SubNav.astro';
+import ContactBlock from '../../components/contact/ContactBlock.astro';
+import CtaStrip from '../../components/site/CtaStrip.astro';
+import { consulting, contact, hub, brand } from '../../data/site';
+import { consultingPages as cp } from '../../data/consultingPages';
+const p = cp.enquire;
+---
+<Base title={p.seo} description={consulting.work} image="no-coach-group">
+  <PageHero kicker="Team Outliers Consulting" title={p.title} lead={hub.cards[2].text} img="no-coach-group" pos="60% 35%" slash={false}
+    cta={[{ label: contact.formTitle, href: '#enquire-form' }, { label: `Call ${brand.phone.display}`, href: `tel:${brand.phone.tel}` }]} />
+  <SubNav strand="consulting" current={p.href} />
+
+  <ContactBlock id="enquire-form" title={consulting.touchTitle} lead={consulting.work} preselect="schools-and-clubs" />
+
+  <CtaStrip title={consulting.title} text={consulting.text[0]}
+    actions={[cp.schools, cp.clubs, cp.coachEducation].map((x) => ({ label: x.title, href: x.href }))} />
+</Base>

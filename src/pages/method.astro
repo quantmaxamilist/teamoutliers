@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/page/PageHero.astro';
 import Img from '../components/site/Img.astro';
-import EnquiryBand from '../components/site/EnquiryBand.astro';
+import CtaStrip from '../components/site/CtaStrip.astro';
 import Marquee from '../components/site/Marquee.astro';
-import { titles, method } from '../data/site';
+import { titles, method, brand } from '../data/site';
 const imgs = ['band-row', 'gym-jump', 'race'];
 ---
 <Base title={titles.method} description={method.text[0]}>
@@ -37,7 +37,7 @@ const imgs = ['band-row', 'gym-jump', 'race'];
     </section>
   ))}
 
-  <EnquiryBand />
+  <CtaStrip actions={[{ label: 'Contact Us', href: '/contact' }]} tel={{ label: 'Call Chris', display: brand.phone.display, tel: brand.phone.tel }} />
 </Base>
 <style>
   .pn { font-family: var(--f-display); font-style: italic; font-weight: 900; font-variation-settings: 'wdth' 125; font-size: var(--fs-display-1); line-height: 0.8; color: var(--c-coral); }

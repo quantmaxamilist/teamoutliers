@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/page/PageHero.astro';
-import StrandBar from '../components/page/StrandBar.astro';
+import SubNav from '../components/page/SubNav.astro';
 import { northern } from '../data/site';
 import { products, shopCategory } from '../data/shop';
 const ext = { target: '_blank', rel: 'noopener' };
@@ -36,8 +36,8 @@ const sizeRange = (s: string[]) => {
 };
 ---
 <Base title="Northern Outliers Shop - Outliers" description={northern.shopText} image="rugby-staff">
-  <PageHero kicker="02 — Northern Outliers · Kit" title={northern.shopTitle} lead={northern.shopText} img="rugby-staff" />
-  <StrandBar current="northern-outliers" />
+  <PageHero kicker="02 — Northern Outliers · Kit" title={northern.shopTitle} lead={northern.shopText} img="no-staff" slash={false} />
+  <SubNav strand="northern-outliers" />
 
   <section id="kit" class="light section kit" aria-labelledby="kit-title">
     <div class="wrap">

@@ -1,152 +1,154 @@
 ---
+// Homepage as the brand hub (client brief, Dec 2026): hero with the three tabs, three equal pathway
+// cards, what makes us different, testimonials, latest news, contact strip.
 import Base from '../layouts/Base.astro';
 import StageHero from '../components/home/StageHero.astro';
-import Offer from '../components/home/Offer.astro';
-import Finder from '../components/home/Finder.astro';
+import Testimonials from '../components/home/Testimonials.astro';
 import Marquee from '../components/site/Marquee.astro';
 import NextSession from '../components/site/NextSession.astro';
 import Img from '../components/site/Img.astro';
-import EnquiryBand from '../components/site/EnquiryBand.astro';
-import Testimonials from '../components/home/Testimonials.astro';
-import { home, titles, northern, method, services } from '../data/site';
+import CtaStrip from '../components/site/CtaStrip.astro';
+import { hub, home, titles, strands, nav, method } from '../data/site';
+import { news } from '../data/news';
+const cardImg = ['wall-trio', 'no-carry', 'no-coach-talk'];
+const cardPos = ['50% 22%', '50% 50%', '50% 40%'];
+const toLinks = nav[0].children.slice(0, 3);
 ---
-<Base title={titles.home} description={home.lead}>
+<Base title={titles.home} description={hub.intro}>
   <StageHero />
   <Marquee items={method.principles.map((p) => p.t)} />
 
-  <!-- Intro -->
-  <section class="intro light section">
-    <div class="wrap intro__grid">
-      <div class="intro__copy">
-        <p class="statement" data-reveal>{home.lead}</p>
-        <p class="lead mute intro__founder" data-reveal>{home.founder}</p>
-      </div>
-      <figure class="photo intro__photo cut-l" data-reveal>
-        <Img name="shot-put" alt="An Outliers athlete throwing in competition" />
-      </figure>
-    </div>
-    <div class="wrap intro__mission">
-      <h2 class="h-2" data-reveal>{home.missionTitle}</h2>
-      <div class="prose" data-reveal>{home.mission.map((p) => <p>{p}</p>)}</div>
+  <!-- Supporting line -->
+  <section class="sup light section">
+    <div class="wrap sup__grid">
+      <p class="statement sup__line" data-reveal>{hub.supportLine}</p>
+      <p class="lead mute sup__text" data-reveal>{hub.support}</p>
     </div>
   </section>
 
-  <Offer />
-
-  <!-- Northern Outliers news -->
-  <section class="north white" aria-labelledby="north-h">
-    <div class="north__photo photo">
-      <Img name="northern-squad" alt="The Northern Outliers squad at Penrith RUFC" sizes="(max-width: 900px) 100vw, 55vw" />
-    </div>
-    <div class="north__body">
-      <p class="label north__badge" data-reveal>{home.northernNews}</p>
-      <h2 id="north-h" class="h-2" data-reveal>{home.northernTitle}</h2>
-      <p class="mute" data-reveal>{northern.datesLead}</p>
-      <NextSession />
-      <ul class="north__dates" data-reveal>
-        {northern.dates.map((d) => (
-          <li class:list={{ 'is-off': d.d === 'BREAK' }}><span class="label">{d.m}</span><span>{d.d}</span></li>
-        ))}
-      </ul>
-      <div class="north__cta" data-reveal>
-        <a href="/northern-outliers" class="btn btn--coral">{home.northernCta}</a>
-        <a href={northern.signup} class="btn btn--black" target="_blank" rel="noopener">{northern.signupLabel}</a>
-      </div>
+  <!-- Three pathway cards, equal size -->
+  <section class="paths light" aria-labelledby="paths-h">
+    <h2 id="paths-h" class="sr-only">Our three pathways</h2>
+    <div class="wrap paths__grid">
+      {strands.map((s, i) => (
+        <article class="path" data-reveal>
+          <a href={s.href} class="path__photo photo" tabindex="-1" aria-hidden="true">
+            <Img name={cardImg[i]} alt="" pos={cardPos[i]} sizes="(max-width: 900px) 100vw, 33vw" />
+            <span class="path__n">0{i + 1}</span>
+          </a>
+          <div class="path__body">
+            <h3 class="path__name"><a href={s.href}>{s.name}</a></h3>
+            <p class="label path__tag">{s.tag}</p>
+            <p class="path__text">{hub.cards[i].text}</p>
+            {i === 0 && (
+              <ul class="path__links">{toLinks.map((l) => <li><a class="ulink" href={l.href}>{l.label}</a></li>)}</ul>
+            )}
+            <a href={s.href} class="btn btn--black path__btn">{hub.cards[i].cta}</a>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 
-  <!-- Why Outliers + the method -->
-  <section class="why dark section">
-    <div class="wrap why__grid">
-      <div>
-        <h2 class="h-1" data-reveal>{home.whyTitle}</h2>
-      </div>
-      <div class="prose why__copy" data-reveal>
-        {home.why.map((p, i) => <p class={i === 0 ? 'statement' : 'lead mute'}>{p}</p>)}
-        <a href="/team-outliers" class="btn btn--coral">{home.whyCta}</a>
-      </div>
-    </div>
+  <!-- What makes us different -->
+  <section class="diff dark section" aria-labelledby="diff-h">
+    <div class="diff__pat pattern" aria-hidden="true"></div>
     <div class="wrap">
-      <ol class="principles">
-        {method.principles.map((p) => (
+      <div class="diff__head">
+        <p class="label kicker" data-reveal>{hub.diffKicker}</p>
+        <h2 id="diff-h" class="h-1 diff__title" data-reveal>{hub.diffTitle}</h2>
+      </div>
+      <ol class="diff__list">
+        {hub.benefits.map((b, i) => (
           <li data-reveal>
-            <span class="principles__n">{p.n}</span>
-            <h3 class="h-3">{p.t}</h3>
-            <p class="label mute">{p.s}</p>
+            <span class="diff__n">0{i + 1}</span>
+            <p class="diff__t">{b}</p>
           </li>
         ))}
       </ol>
-      <p class="principles__more" data-reveal><a href="/method" class="ulink label">{method.kicker.replace(':', '')} →</a></p>
     </div>
   </section>
 
-  <!-- Bespoke -->
-  <section class="bespoke light section">
-    <div class="wrap bespoke__grid">
-      <figure class="photo bespoke__photo cut-r" data-reveal>
-        <Img name="mtb" alt="An Outliers athlete mountain biking" />
-      </figure>
-      <div class="bespoke__copy">
-        <h2 class="h-2" data-reveal>{home.bespokeTitle}</h2>
-        <p class="lead" data-reveal>{home.bespoke}</p>
-        <ul class="bespoke__list" data-reveal>
-          {services.programmes[1].bullets.map((b) => <li>{b}</li>)}
-        </ul>
-        <div data-reveal><a href="/contact?package=bespoke-coaching" class="btn btn--black">Book a Call</a></div>
+  <Testimonials pick={['Caroline Flakelar', 'Tim Humphries', 'Liam Moffatt', 'Joe Todd']} kicker="Testimonials" />
+
+  <!-- Latest from Outliers (edit src/data/news.ts) -->
+  <section class="news white section" aria-labelledby="news-h">
+    <div class="wrap">
+      <div class="news__head">
+        <h2 id="news-h" class="h-2" data-reveal>{hub.latestTitle}</h2>
+      </div>
+      <div class="news__grid">
+        {news.map((n) => (
+          <article class="item" data-reveal>
+            <a href={n.href} class="item__photo photo" tabindex="-1" aria-hidden="true"><Img name={n.img} alt="" sizes="(max-width: 900px) 100vw, 33vw" /></a>
+            <p class="label item__tag">{n.tag}</p>
+            <h3 class="item__title">{n.title}</h3>
+            <p class="item__text">{n.text}</p>
+            {n.nextSession && <NextSession />}
+            <a href={n.href} class="ulink item__cta">{n.cta} →</a>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <Finder />
-
-  <Testimonials />
-
-  <EnquiryBand />
+  <CtaStrip
+    title={home.talkTitle}
+    text={home.talk}
+    actions={[
+      { label: hub.talkActions[0], href: '/contact' },
+      { label: hub.talkActions[1], href: '/contact?package=bespoke-coaching' },
+      { label: hub.talkActions[2], href: '/northern-outliers' },
+    ]}
+  />
 </Base>
 
 <style>
-  .intro__grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: var(--sp-6); align-items: center; }
-  .intro__founder { margin-top: var(--sp-4); max-width: 52ch; }
-  .intro__photo { aspect-ratio: 4 / 4.2; }
-  .intro__mission { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); margin-top: var(--sp-7); padding-top: var(--sp-5); border-top: 2px solid var(--c-black); }
+  .sup { padding-bottom: var(--sp-5); }
+  .sup__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: var(--sp-6); align-items: end; }
+  .sup__line { max-width: 30ch; }
+  .sup__text { max-width: 46ch; }
 
+  .paths { padding-bottom: var(--sp-7); }
+  .paths__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+  .path { display: flex; flex-direction: column; background: var(--c-white); }
+  .path__photo { aspect-ratio: 4 / 3; display: block; }
+  .path__photo :global(img) { transition: transform 0.9s var(--ease-out); }
+  .path:hover .path__photo :global(img) { transform: scale(1.04); }
+  .path__n { position: absolute; left: var(--sp-3); bottom: var(--sp-2); z-index: 1; font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: var(--fs-display-3); line-height: 1; color: var(--c-white); }
+  .path__body { flex: 1; display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-4) var(--sp-4) var(--sp-4); border-top: 4px solid var(--c-coral); }
+  .path__name { font-family: var(--f-display); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: clamp(1.35rem, 1rem + 0.9vw, 1.9rem); line-height: 1.05; }
+  .path__tag { color: var(--c-coral-deep); }
+  .path__text { margin-top: var(--sp-1); }
+  .path__links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; margin-top: var(--sp-1); font-weight: 600; font-size: 0.92rem; }
+  .path__btn { margin-top: auto; align-self: flex-start; }
+  .path__text, .path__links { margin-bottom: var(--sp-3); }
 
-  .north { display: grid; grid-template-columns: 1.1fr 1fr; align-items: stretch; }
-  .north__photo { min-height: 520px; clip-path: polygon(0 0, 100% 0, calc(100% - 12%) 100%, 0 100%); }
-  .north__body { padding: var(--sp-7) var(--gutter) var(--sp-7) var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-3); max-width: 680px; }
-  .north__badge { display: inline-block; align-self: flex-start; background: var(--c-coral); color: var(--c-black); padding: 0.4rem 0.7rem; font-weight: 500; }
-  .north__dates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--c-line-dark); border-left: 1px solid var(--c-line-dark); }
-  .north__dates li { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.75rem; border-right: 1px solid var(--c-line-dark); border-bottom: 1px solid var(--c-line-dark); font-weight: 600; font-size: 0.95rem; line-height: 1.3; }
-  .north__dates .label { color: var(--c-coral-deep); }
-  .north__dates .is-off { background: var(--c-paper); color: var(--c-mute-dark); }
-  .north__cta { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+  .diff { position: relative; overflow: hidden; isolation: isolate; }
+  .diff__pat { position: absolute; top: 0; bottom: 0; right: -6%; width: 42%; --pat: 58px; background-color: rgba(255, 97, 87, 0.16); clip-path: polygon(46% 0, 100% 0, 100% 100%, 0 100%); z-index: -1; }
+  .diff__head { display: flex; flex-direction: column; gap: var(--sp-2); margin-bottom: var(--sp-6); }
+  .diff__title { font-size: var(--fs-display-2); max-width: 14ch; }
+  .diff__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--c-line); }
+  .diff__list li { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-5) var(--sp-4) var(--sp-2) 0; }
+  .diff__list li + li { padding-left: var(--sp-4); border-left: 1px solid var(--c-line); }
+  .diff__n { font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: var(--fs-display-1); line-height: 0.9; color: var(--c-coral); }
+  .diff__t { font-family: var(--f-display); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: clamp(1.15rem, 0.9rem + 0.7vw, 1.6rem); line-height: 1.15; max-width: 18ch; }
 
-  .why__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); align-items: start; }
-  .why__copy { display: flex; flex-direction: column; gap: var(--sp-3); align-items: flex-start; }
-  .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--sp-7); border-top: 1px solid var(--c-line); }
-  .principles li { position: relative; padding: var(--sp-5) var(--sp-4) var(--sp-4) 0; display: flex; flex-direction: column; gap: var(--sp-1); }
-  .principles li + li { padding-left: var(--sp-4); border-left: 1px solid var(--c-line); }
-  .principles__n { font-family: var(--f-display); font-style: italic; font-weight: 900; font-size: var(--fs-display-1); line-height: 0.85; color: var(--c-coral); font-variation-settings: 'wdth' 125; margin-bottom: var(--sp-2); }
-  .principles__more { margin-top: var(--sp-4); color: var(--c-coral); }
-
-  .bespoke__grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: var(--sp-6); align-items: center; }
-  .bespoke__photo { aspect-ratio: 2 / 2.6; }
-  .bespoke__copy { display: flex; flex-direction: column; gap: var(--sp-3); }
-  .bespoke__list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.5rem; }
-  .bespoke__list li { padding-left: 1.25rem; position: relative; font-weight: 500; }
-  .bespoke__list li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 10px; height: 4px; background: var(--c-coral); transform: skewX(-14deg); }
+  .news__head { margin-bottom: var(--sp-5); }
+  .news__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+  .item { display: flex; flex-direction: column; gap: var(--sp-1); align-items: flex-start; }
+  .item__photo { display: block; width: 100%; aspect-ratio: 16 / 10; margin-bottom: var(--sp-2); }
+  .item__tag { color: var(--c-coral-deep); }
+  .item__title { font-family: var(--f-display); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: 1.25rem; line-height: 1.15; }
+  .item__text { color: var(--c-mute-dark); }
+  .item__cta { margin-top: var(--sp-1); font-weight: 600; }
+  .item :global(.ns) { margin-top: var(--sp-1); }
 
   @media (max-width: 900px) {
-    .intro__grid, .intro__mission, .why__grid, .bespoke__grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
-    .north { grid-template-columns: minmax(0, 1fr); }
-    .north__photo { min-height: 0; aspect-ratio: 16 / 10; clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
-    .north__body { padding: var(--sp-5) var(--gutter) var(--sp-6); }
-    .principles { grid-template-columns: minmax(0, 1fr); }
-    .principles li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--c-line); }
-    .bespoke__photo { aspect-ratio: 4 / 3; }
-  }
-  @media (max-width: 520px) {
-    .north__dates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .bespoke__list { grid-template-columns: minmax(0, 1fr); }
+    .sup__grid, .paths__grid, .news__grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+    .diff__list { grid-template-columns: minmax(0, 1fr); }
+    .diff__list li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--c-line); }
+    .diff__list li { padding-block: var(--sp-4); }
+    .diff__pat { width: 70%; opacity: 0.6; }
   }
 </style>

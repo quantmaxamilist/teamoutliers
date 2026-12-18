@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/page/PageHero.astro';
+import SubNav from '../../components/page/SubNav.astro';
+import Faq from '../../components/page/Faq.astro';
+import CtaStrip from '../../components/site/CtaStrip.astro';
+import NextSession from '../../components/site/NextSession.astro';
+import { brand, northern } from '../../data/site';
+import { noTitles, noFaqs, noHome } from '../../data/northernPages';
+const href = '/northern-outliers/faqs';
+---
+<Base title={noTitles.faqs} description={`${northern.intro} ${northern.datesLead}`} image="no-talk">
+  <PageHero kicker="Northern Outliers" title={noFaqs.title} img="no-talk" pos="68% 30%" slash={84} />
+  <SubNav strand="northern-outliers" current={href} />
+
+  <section class="light section">
+    <div class="wrap faqs">
+      <Faq items={noFaqs.items} open={0} />
+      <aside class="faqs__side" data-reveal>
+        <NextSession />
+        <div class="faqs__cta">
+          <a href="/northern-outliers/sign-up" class="btn btn--black">{noHome.signUp}</a>
+          <a href="/northern-outliers#dates" class="ulink label">{noHome.seeDates}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <CtaStrip actions={[{ label: noHome.contactCta, href: '/contact?package=northern-outliers' }]}
+    tel={{ label: noHome.callLabel, display: brand.phone.display, tel: brand.phone.tel }} />
+</Base>
+<style>
+  .faqs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: var(--sp-6); align-items: start; }
+  .faqs__side { position: sticky; top: calc(var(--header-h) + var(--sp-3)); display: flex; flex-direction: column; gap: var(--sp-3); align-items: flex-start; padding-top: var(--sp-3); border-top: 4px solid var(--c-coral); }
+  .faqs__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .faqs__cta .ulink { font-weight: 600; }
+  @media (max-width: 900px) {
+    .faqs { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+    .faqs__side { position: static; }
+  }
+</style>

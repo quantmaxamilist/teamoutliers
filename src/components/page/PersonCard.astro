@@ -1,0 +1,37 @@
+---
+// Profile: photo | name | role | bio | qualifications | contact. With no photo the frame shows
+// the toolkit pattern rather than initials or a stand-in face.
+import Img from '../site/Img.astro';
+interface Props {
+  name: string; role?: string; img?: string | null; pos?: string; bio?: string[]; quals?: string[];
+  contact?: { label: string; href: string }[]; size?: 'lg' | 'sm';
+}
+const { name, role, img, pos, bio = [], quals = [], contact = [], size = 'sm' } = Astro.props;
+---
+<article class:list={['pc', `pc--${size}`]} data-reveal>
+  <div class="pc__photo photo">
+    {img ? <Img name={img} alt={name} pos={pos} sizes={size === 'lg' ? '(max-width: 900px) 100vw, 33vw' : '(max-width: 760px) 50vw, 25vw'} /> : <span class="pc__empty pattern" aria-hidden="true"></span>}
+  </div>
+  <div class="pc__body">
+    <h3 class="pc__name">{name}</h3>
+    {role && <p class="label pc__role">{role}</p>}
+    {bio.length > 0 && <div class="pc__bio prose">{bio.map((p) => <p>{p}</p>)}</div>}
+    {quals.length > 0 && <ul class="ticks pc__quals">{quals.map((q) => <li>{q}</li>)}</ul>}
+    {contact.length > 0 && <div class="pc__contact">{contact.map((c, i) => <a href={c.href} class:list={i ? 'ulink pc__link' : 'btn btn--coral'}>{c.label}</a>)}</div>}
+  </div>
+</article>
+<style>
+  .pc { display: flex; flex-direction: column; gap: var(--sp-2); }
+  .pc__photo { aspect-ratio: 4 / 5; }
+  .pc__photo :global(img) { object-position: 50% 20%; }
+  .pc__empty { position: absolute; inset: 0; --pat: 44px; background-color: rgba(255, 97, 87, 0.5); }
+  .pc__body { display: flex; flex-direction: column; gap: var(--sp-1); align-items: flex-start; }
+  .pc__name { font-family: var(--f-display); font-style: italic; font-weight: 700; text-transform: uppercase; line-height: 1.05; font-size: 1.2rem; }
+  .pc--lg .pc__name { font-size: var(--fs-display-3); }
+  .pc__role { color: var(--c-coral); }
+  :global(.light) .pc__role, :global(.white) .pc__role { color: var(--c-coral-deep); }
+  .pc__bio { margin-top: var(--sp-1); }
+  .pc__quals { margin-top: var(--sp-1); font-size: 0.95rem; }
+  .pc__contact { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-2); }
+  .pc__link { font-weight: 600; }
+</style>

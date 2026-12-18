@@ -164,7 +164,7 @@ const panel = document.querySelector('.pt');
 if (panel && !reduced) {
   const fromNav = sessionStorage.getItem('to-pt') === '1';
   sessionStorage.removeItem('to-pt');
-  gsap.set(panel, { skewX: -14, xPercent: fromNav ? 0 : -101, visibility: 'visible' });
+  gsap.set(panel, { skewX: -25, xPercent: fromNav ? 0 : -101, visibility: 'visible' });
   if (fromNav) gsap.to(panel, { xPercent: 101, duration: 0.4, ease: 'power3.inOut', delay: 0.02 });
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a');

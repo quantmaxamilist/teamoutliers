@@ -1,5 +1,5 @@
 ---
-import { nav, brand } from '../../data/site';
+import { nav, navMore, subPages, brand } from '../../data/site';
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const active = (href: string) => path === href || path.startsWith(href + '/');
 ---
@@ -9,13 +9,25 @@ const active = (href: string) => path === href || path.startsWith(href + '/');
       <img src="/img/outliers-logo-white.png" alt="Outliers" width="1692" height="276" />
     </a>
     <nav class="hdr__nav" aria-label="Main">
-      {nav.map((n, i) => (
-        <a href={n.href} class:list={['hdr__link', { 'is-active': active(n.href), 'is-strand': i < 3 }]}>{n.label}</a>
-      ))}
+      <ul class="hdr__list">
+        {nav.map((n) => (
+          <li class="hdr__item" data-dd>
+            <a href={n.href} class:list={['hdr__link', { 'is-active': active(n.href) }]} aria-haspopup="true" aria-expanded="false">
+              {n.label}<span class="hdr__chev" aria-hidden="true"></span>
+            </a>
+            <div class="hdr__dd">
+              <ul>
+                <li><a href={n.href} class="hdr__ddl hdr__ddl--top">{n.label} <span aria-hidden="true">→</span></a></li>
+                {n.children.map((c) => <li><a href={c.href} class="hdr__ddl">{c.label}</a></li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ul>
     </nav>
     <div class="hdr__cta">
       <a href={`tel:${brand.phone.tel}`} class="hdr__phone"><span class="label">Call</span> {brand.phone.display}</a>
-      <a href="/contact" class="btn btn--coral hdr__btn">Get in touch</a>
+      <a href="/contact" class="btn btn--coral hdr__btn">Contact</a>
       <button class="hdr__burger" aria-label="Open menu" aria-expanded="false" data-menu-open><span></span><span></span></button>
     </div>
   </div>
@@ -24,11 +36,14 @@ const active = (href: string) => path === href || path.startsWith(href + '/');
 <div class="menu" data-menu hidden>
   <div class="menu__in wrap">
     <nav aria-label="Mobile">
-      <ul>
-        <li><a href="/">Home</a></li>
-        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-        <li><a href="/contact">Contact</a></li>
-      </ul>
+      <a href="/" class="menu__home label">Home</a>
+      {nav.map((n) => (
+        <div class="menu__grp">
+          <a href={n.href} class="menu__top">{n.label}</a>
+          <ul class="menu__sub">{subPages(n).slice(1).map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ul>
+        </div>
+      ))}
+      <ul class="menu__more">{navMore.map((m) => <li><a href={m.href}>{m.label}</a></li>)}</ul>
     </nav>
     <div class="menu__foot">
       <a href={`tel:${brand.phone.tel}`} class="btn btn--coral">Call {brand.phone.display}</a>
@@ -41,24 +56,34 @@ const active = (href: string) => path === href || path.startsWith(href + '/');
   .hdr {
     position: fixed; inset: 0 0 auto; z-index: var(--z-header);
     height: var(--header-h);
-    background: rgba(1, 1, 1, 0.86);
+    background: rgba(1, 1, 1, 0.9);
     border-bottom: 1px solid var(--c-line);
     transition: transform var(--dur) var(--ease-out);
   }
   .hdr.is-hidden { transform: translateY(-100%); }
   .hdr__in { height: 100%; display: flex; align-items: center; gap: var(--sp-4); padding-inline: var(--gutter); max-width: 1680px; margin-inline: auto; }
   .hdr__logo img { width: clamp(118px, 10vw, 150px); height: auto; }
-  .hdr__nav { display: flex; gap: clamp(0.9rem, 1.6vw, 1.8rem); margin-left: auto; align-items: center; height: 44px; }
+  .hdr__nav { margin-left: auto; height: 100%; }
+  .hdr__list { display: flex; gap: clamp(1rem, 2vw, 2.2rem); height: 100%; }
+  .hdr__item { position: relative; height: 100%; display: flex; align-items: center; }
   .hdr__link {
-    position: relative; font-size: 0.875rem; font-weight: 500; color: var(--c-mute);
+    position: relative; display: flex; align-items: center; gap: 0.45rem; font-size: 0.9rem; font-weight: 600; color: var(--c-white);
     transition: color var(--dur-fast); padding-block: 0.6rem;
   }
-  .hdr__link.is-strand { color: var(--c-white); font-weight: 600; }
-  .hdr__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.2rem; height: 2px; background: var(--c-coral); transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease-out); }
-  .hdr__link:hover, .hdr__link.is-active { color: var(--c-white); }
-  .hdr__link:hover::after, .hdr__link.is-active::after { transform: scaleX(1); }
-  .hdr__link:nth-child(3) { margin-right: clamp(0.4rem, 1vw, 1rem); }
-  .hdr__link:nth-child(3)::before { content: ''; position: absolute; right: calc(-1 * clamp(0.85rem, 1.6vw, 1.7rem)); top: 50%; width: 1px; height: 18px; background: var(--c-line); transform: translateY(-50%) skewX(-14deg); }
+  .hdr__link::after { content: ''; position: absolute; left: 0; right: 1.1rem; bottom: 0.2rem; height: 2px; background: var(--c-coral); transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease-out); }
+  .hdr__item:hover .hdr__link::after, .hdr__link.is-active::after { transform: scaleX(1); }
+  .hdr__chev { width: 7px; height: 7px; border-right: 2px solid var(--c-coral); border-bottom: 2px solid var(--c-coral); transform: translateY(-2px) rotate(45deg); transition: transform var(--dur-fast); }
+  .hdr__item.is-open .hdr__chev, .hdr__item:hover .hdr__chev { transform: translateY(1px) rotate(225deg); }
+  .hdr__dd {
+    position: absolute; top: 100%; left: -1.25rem; min-width: 250px; padding: 0.75rem 0 1rem;
+    background: var(--c-black); border: 1px solid var(--c-line); border-top: 3px solid var(--c-coral);
+    opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity var(--dur-fast), transform var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast);
+  }
+  .hdr__item:hover .hdr__dd, .hdr__item:focus-within .hdr__dd, .hdr__item.is-open .hdr__dd { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .hdr__ddl { display: block; padding: 0.55rem 1.25rem; font-size: 0.92rem; font-weight: 500; color: var(--c-mute); transition: color var(--dur-fast), background var(--dur-fast); }
+  .hdr__ddl:hover, .hdr__ddl:focus-visible { color: var(--c-white); background: rgba(255, 97, 87, 0.12); }
+  .hdr__ddl--top { font-family: var(--f-display); font-style: italic; font-weight: 700; text-transform: uppercase; color: var(--c-white); font-size: 0.95rem; padding-bottom: 0.7rem; margin-bottom: 0.35rem; border-bottom: 1px solid var(--c-line); }
+  .hdr__ddl--top span { color: var(--c-coral); }
   .hdr__cta { display: flex; align-items: center; gap: var(--sp-3); height: 44px; }
   .hdr__phone { font-weight: 600; font-size: 0.9rem; white-space: nowrap; display: flex; gap: 0.5em; align-items: baseline; }
   .hdr__phone .label { color: var(--c-coral); }
@@ -78,10 +103,33 @@ const active = (href: string) => path === href || path.startsWith(href + '/');
   }
   @media (max-width: 420px) { .hdr__btn { display: none; } }
 
-  .menu { position: fixed; inset: 0; z-index: var(--z-menu); background: var(--c-black); padding-top: calc(var(--header-h) + var(--sp-4)); overflow-y: auto; }
+  .menu { position: fixed; inset: 0; z-index: calc(var(--z-header) - 1); background: var(--c-black); padding-top: calc(var(--header-h) + var(--sp-3)); overflow-y: auto; }
   .menu[hidden] { display: none; }
-  .menu__in { display: flex; flex-direction: column; min-height: 100%; gap: var(--sp-5); padding-bottom: var(--sp-5); }
-  .menu li a { display: block; font-family: var(--f-display); font-style: italic; font-weight: 900; font-variation-settings: 'wdth' 118; text-transform: uppercase; font-size: clamp(1.75rem, 8vw, 2.75rem); line-height: 1.15; padding-block: 0.15em; }
-  .menu li a:hover { color: var(--c-coral); }
+  .menu__in { display: flex; flex-direction: column; min-height: 100%; gap: var(--sp-4); padding-bottom: var(--sp-5); }
+  .menu__home { display: inline-block; color: var(--c-coral); margin-bottom: var(--sp-2); }
+  .menu__grp { padding-block: var(--sp-2); border-top: 1px solid var(--c-line); }
+  .menu__top { display: block; font-family: var(--f-display); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: clamp(1.5rem, 7vw, 2.25rem); line-height: 1.1; }
+  .menu__top:hover, .menu__sub a:hover, .menu__more a:hover { color: var(--c-coral); }
+  .menu__sub { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-top: 0.6rem; }
+  .menu__sub a { display: block; padding-block: 0.3rem; color: var(--c-mute); font-weight: 500; }
+  .menu__more { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; padding-top: var(--sp-2); border-top: 1px solid var(--c-line); }
+  .menu__more a { display: block; padding-block: 0.3rem; font-weight: 600; }
   .menu__foot { margin-top: auto; display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
 </style>
+
+<script>
+  // Touch and keyboard: first tap on a brand opens its drop-down, a second tap follows the link.
+  const items = [...document.querySelectorAll<HTMLElement>('[data-dd]')];
+  const close = (except?: HTMLElement) => items.forEach((it) => { if (it !== except) { it.classList.remove('is-open'); it.querySelector('.hdr__link')?.setAttribute('aria-expanded', 'false'); } });
+  items.forEach((it) => {
+    const link = it.querySelector<HTMLAnchorElement>('.hdr__link')!;
+    link.addEventListener('click', (e) => {
+      if (matchMedia('(hover: hover)').matches || it.classList.contains('is-open')) return;
+      e.preventDefault(); close(it); it.classList.add('is-open'); link.setAttribute('aria-expanded', 'true');
+    });
+    it.addEventListener('focusin', () => link.setAttribute('aria-expanded', 'true'));
+    it.addEventListener('focusout', (e) => { if (!it.contains(e.relatedTarget as Node)) link.setAttribute('aria-expanded', 'false'); });
+  });
+  document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('[data-dd]')) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); (document.activeElement as HTMLElement)?.blur(); } });
+</script>

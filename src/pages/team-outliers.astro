@@ -2,86 +2,146 @@
 import Base from '../layouts/Base.astro';
 import MotionHero from '../components/page/MotionHero.astro';
 import AthleteMotion from '../components/strand/AthleteMotion.astro';
-import StrandBar from '../components/page/StrandBar.astro';
+import SubNav from '../components/page/SubNav.astro';
 import Img from '../components/site/Img.astro';
-import EnquiryBand from '../components/site/EnquiryBand.astro';
-import { titles, strands, services, home } from '../data/site';
+import CtaStrip from '../components/site/CtaStrip.astro';
+import { titles, strands, services, home, online, method, team, brand } from '../data/site';
+import { toOverview, toPerformance, toPhysio, toTeam } from '../data/teamOutliers';
 const s = strands[0];
+
+// The three services (big tiles), then the pages around them (small tiles).
+const main = [
+  { name: 'Performance', href: '/team-outliers/performance', img: 'coach-girl-bar', pos: '50% 35%', alt: 'Chris Downham coaching a young athlete through a barbell lift', text: toPerformance.promise, meta: 'Bespoke coaching · Classes · Athletic development' },
+  { name: 'Physiotherapy', href: '/team-outliers/physiotherapy', img: 'physio-plank', pos: '50% 100%', alt: 'A physiotherapy-led stability exercise on a gym ball', text: toPhysio.intro, meta: services.physioFrom },
+  { name: 'Online Programmes', href: '/team-outliers/online-programmes', img: 'kb-swing', pos: '50% 30%', alt: 'An athlete training with a kettlebell at the Outliers unit', text: online.performance.text[0], meta: services.onlineFrom },
+];
+const more = [
+  { name: 'Classes', href: '/team-outliers/classes', img: 'wall-group-2', pos: '50% 45%', alt: 'A class group in front of the Outliers wall', text: services.classesLead, meta: services.classes.filter((c) => c.when).map((c) => c.when).join(' · ') },
+  { name: 'Meet the Team', href: '/team-outliers/meet-the-team', img: 'chris-portrait', pos: '50% 20%', alt: 'Chris Downham, founder of Outliers', text: toTeam.intro, meta: 'Chris · Lucy · Sheryl' },
+  { name: 'About', href: '/team-outliers/about', img: 'gym-duo', pos: '50% 30%', alt: 'Two Outliers athletes in front of the Outliers wall', text: home.why[0], meta: '' },
+];
 ---
-<Base title={titles.teamOutliers} description={services.programmes[0].text}>
+<Base title={titles.teamOutliers} description={toOverview.intro} image="band-row">
   <MotionHero kicker="01 — Team Outliers" title={s.name} lead={s.blurb} img="band-row" pos="40% 40%"
     cta={[{ label: 'See Our Programmes', href: '/team-outliers/online-programmes' }, { label: 'Book a Call', href: '/contact?package=bespoke-coaching' }]}>
     <AthleteMotion />
   </MotionHero>
-  <StrandBar current="team-outliers" />
+  <SubNav strand="team-outliers" current="/team-outliers" />
 
   <section class="light section">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="stack">
-          <p class="label kicker" data-reveal>{services.onlineFrom}</p>
-          <h2 class="h-2" data-reveal>{services.onlineTitle}</h2>
-        </div>
-        <p class="lead" data-reveal>{home.bespoke}</p>
-      </div>
-      <div class="cards">
-        {services.programmes.map((p, i) => (
-          <article class="card" data-reveal>
-            <h3>{p.name}</h3>
-            <p>{p.text}</p>
-            {p.bullets.length > 0 && <ul class="ticks">{p.bullets.map((b) => <li>{b.replace(/^►\s*/, '')}</li>)}</ul>}
-            <a href={['/team-outliers/online-programmes#performance', '/team-outliers/online-programmes#bespoke', '/team-outliers/online-programmes#resilience'][i]} class="btn btn--black">View programme</a>
-          </article>
-        ))}
-      </div>
+    <div class="wrap sec-head intro">
+      <p class="statement" data-reveal>{toOverview.intro}</p>
+      <p class="lead mute" data-reveal>{home.mission[1]}</p>
     </div>
   </section>
 
-  <section class="dark section">
-    <div class="wrap split">
-      <figure class="photo split__photo cut-r" data-reveal><Img name="physio-ball" alt="Physiotherapy-led rehab at the Outliers unit" /></figure>
-      <div class="stack">
-        <p class="label kicker" data-reveal>{services.physioFrom}</p>
-        <h2 class="h-2" data-reveal>{services.physioTitle}</h2>
-        <p class="lead mute" data-reveal>{services.physioLead}</p>
-        {services.physioItems.map((it) => (
-          <div data-reveal><h3 class="h-3" style="font-size:1.35rem">{it.name}</h3><p class="mute">{it.text}</p></div>
-        ))}
-        <a href="/team-outliers/physiotherapy" class="btn btn--coral" data-reveal>{services.physioCta}</a>
+  <section class="dark section routes" aria-labelledby="routes-h">
+    <div class="wrap">
+      <div class="routes__head">
+        <p class="label kicker" data-reveal>{s.tag}</p>
+        <h2 id="routes-h" class="h-2" data-reveal>Explore Team Outliers</h2>
       </div>
+      <ul class="routes__main">
+        {main.map((r, i) => (
+          <li data-reveal>
+            <a href={r.href} class="tile">
+              <span class="tile__photo photo"><Img name={r.img} alt={r.alt} pos={r.pos} sizes="(max-width: 900px) 100vw, 33vw" /></span>
+              <span class="tile__body">
+                <span class="label tile__n">{String(i + 1).padStart(2, '0')}</span>
+                <span class="tile__name">{r.name}</span>
+                <span class="tile__text">{r.text}</span>
+                <span class="label tile__meta">{r.meta}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <ul class="routes__more">
+        {more.map((r) => (
+          <li data-reveal>
+            <a href={r.href} class="row">
+              <span class="row__photo photo"><Img name={r.img} alt={r.alt} pos={r.pos} sizes="(max-width: 900px) 40vw, 14vw" /></span>
+              <span class="row__body">
+                <span class="row__name">{r.name}</span>
+                <span class="row__text">{r.text}</span>
+                {r.meta && <span class="label row__meta">{r.meta}</span>}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
   <section class="white section">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="h-2" data-reveal>{services.classesTitle}</h2>
-        <p class="lead" data-reveal>{services.classesLead}</p>
-      </div>
-      <div class="cards">
-        {services.classes.map((c) => (
-          <article class="card" data-reveal>
-            {c.when && <p class="label kicker">{c.when}</p>}
-            <h3>{c.name}</h3>
-            {c.text.map((t) => <p>{t}</p>)}
-          </article>
-        ))}
-      </div>
-      <p style="margin-top:var(--sp-4)" data-reveal><a href="/team-outliers/classes" class="btn btn--black">{services.classesCta}</a></p>
-    </div>
-  </section>
-
-  <section class="dark section">
     <div class="wrap split split--rev">
       <figure class="photo split__photo cut-l" data-reveal><Img name="gym-coaching" alt="A coached strength and conditioning session" /></figure>
       <div class="stack">
-        <p class="label kicker" data-reveal>Underpins everything we do</p>
-        <h2 class="h-2" data-reveal>The Outliers Method</h2>
-        <p class="lead mute" data-reveal>The Outliers Method underpins everything we do. From 1:1 coaching and team programmes to physiotherapy, bespoke programming, and online training.</p>
-        <a href="/method" class="btn btn--coral" data-reveal>LEARN ABOUT OUR MOVEMENT METHODOLOGY</a>
+        <p class="label kicker" data-reveal>{method.kicker.replace(':', '')}</p>
+        <h2 class="h-2 method__t" data-reveal>{method.title}</h2>
+        <p class="lead mute" data-reveal>{method.text[1]}</p>
+        <ol class="principles" data-reveal>
+          {method.principles.map((p) => (
+            <li><span class="principles__n">{p.n}</span><span><strong>{p.t}</strong><span class="label mute">{p.s}</span></span></li>
+          ))}
+        </ol>
+        <a href="/method" class="btn btn--black" data-reveal>{team.methodCta}</a>
       </div>
     </div>
   </section>
 
-  <EnquiryBand title={services.contactTitle} />
+  <CtaStrip
+    actions={[{ label: 'Contact us', href: '/contact' }, { label: 'Book a Call', href: '/contact?package=bespoke-coaching' }]}
+    tel={brand.phone} />
 </Base>
+<style>
+  .intro { margin-bottom: 0; align-items: start; }
+  .routes__head { display: flex; flex-direction: column; gap: var(--sp-2); margin-bottom: var(--sp-5); }
+
+  .routes__main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+  .tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 4 / 5.4; overflow: hidden; isolation: isolate; border-top: 4px solid var(--c-coral); }
+  .tile__photo { position: absolute; inset: 0; z-index: -1; }
+  .tile__photo :global(img) { transition: transform 1s var(--ease-out); }
+  .tile__photo::after { background: linear-gradient(180deg, rgba(1,1,1,0) 30%, rgba(1,1,1,0.55) 55%, rgba(1,1,1,0.92) 100%); }
+  .tile:hover .tile__photo :global(img) { transform: scale(1.05); }
+  .tile__body { display: flex; flex-direction: column; gap: 0.6rem; padding: var(--sp-4); }
+  .tile__n { color: var(--c-coral); }
+  .tile__name { font-family: var(--f-display); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: var(--fs-display-3); line-height: 1; display: inline-flex; align-items: baseline; gap: 0.5rem; }
+  .tile__name::after { content: '→'; font-style: normal; font-size: 0.6em; color: var(--c-coral); transition: transform var(--dur-fast) var(--ease-out); }
+  .tile:hover .tile__name::after { transform: translateX(6px); }
+  .tile__text { color: rgba(255,255,255,0.84); max-width: 40ch; }
+  .tile__meta { color: var(--c-coral); }
+
+  .routes__more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-3); }
+  .row { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr); gap: var(--sp-3); background: var(--c-stage-2); height: 100%; transition: background var(--dur-fast); }
+  .row:hover { background: #1d1d20; }
+  .row__photo { min-height: 220px; clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%); }
+  .row__body { display: flex; flex-direction: column; gap: 0.5rem; padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; }
+  .row__name { font-family: var(--f-display); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: 1.3rem; line-height: 1.05; }
+  .row__name::after { content: ' →'; font-style: normal; color: var(--c-coral); }
+  .row__text { color: var(--c-mute); font-size: 0.92rem; line-height: 1.55; }
+  .row__meta { color: var(--c-coral); margin-top: auto; padding-top: 0.25rem; }
+
+  .method__t { font-size: clamp(1.75rem, 0.8rem + 2.6vw, 3.25rem); }
+  .principles { display: grid; gap: 0; width: 100%; border-top: 2px solid var(--c-black); }
+  .principles li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--sp-2); align-items: baseline; padding: 0.85rem 0; border-bottom: 1px solid var(--c-line-dark); }
+  .principles li > span:last-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; }
+  .principles strong { font-family: var(--f-display); font-style: italic; text-transform: uppercase; font-size: 1.25rem; }
+  .principles__n { font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: 1.5rem; color: var(--c-coral-deep); }
+
+  @media (max-width: 1100px) {
+    .routes__more { grid-template-columns: minmax(0, 1fr); }
+    .row__photo { min-height: 180px; }
+  }
+  @media (max-width: 900px) {
+    .routes__main { grid-template-columns: minmax(0, 1fr); }
+    .tile { aspect-ratio: 4 / 4.2; }
+  }
+  @media (max-width: 520px) {
+    .tile { aspect-ratio: 4 / 5; }
+    .tile__body { padding: var(--sp-3); }
+    .row { grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr); gap: var(--sp-2); }
+    .row__body { padding: var(--sp-2) var(--sp-2) var(--sp-2) 0; }
+    .row__name { font-size: 1.1rem; }
+  }
+</style>

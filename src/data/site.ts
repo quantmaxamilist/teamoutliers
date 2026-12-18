@@ -58,6 +58,29 @@ export const home = {
   talk: 'Not sure where to start? Contact us to discuss your goals and we’ll help you find the right Outliers service for you.',
 };
 
+// Homepage as a brand hub: copy from the client brief "Website team outliers" (Dec 2026).
+export const hub = {
+  kicker: 'Redefining Athletic Movement',
+  h1: 'Move Brilliantly. Train Differently. Perform for Longer.',
+  intro: 'Team Outliers’ mission is simple: to revolutionise the way athletes train. We combine elite experience, cutting-edge coaching, and expert physiotherapy knowledge to help you dominate your sport and understand your body.',
+  support: 'We go beyond the basics, developing control, strength, power and endurance that lasts a lifetime. This is about building the kind of athlete who performs brilliantly and stays healthier, longer.',
+  supportLine: 'Team Outliers helps athletes, parents, schools and clubs build durable performance through coaching, physiotherapy, online programmes, rugby development and consultancy.',
+  cards: [
+    { text: 'Performance coaching, physiotherapy and online programmes for anyone who wants to move, train and recover better.', cta: 'Explore Team Outliers' },
+    { text: 'Our new rugby pathway: structured development for ambitious young players in Cumbria. Meet the coaches, see session dates and sign up.', cta: 'Explore Northern Outliers' },
+    { text: 'Athletic development and coach education support for schools and clubs.', cta: 'Explore Consulting' },
+  ],
+  diffKicker: 'Why Outliers',
+  diffTitle: 'This is what makes us different',
+  benefits: [
+    'Elite experience and expert physio knowledge.',
+    'Movement-first training that builds strength and reduces injury time.',
+    'Support for athletes, parents and coaches.',
+  ],
+  latestTitle: 'Latest from Outliers',
+  talkActions: ['Get in touch', 'Book a consultation', 'Explore Northern Outliers'],
+};
+
 // Old homepage cards showed "Company Name" under every name: a theme placeholder, dropped.
 export const testimonials = [
   {
@@ -517,11 +540,55 @@ export const contact = {
   send: 'Send Message',
 };
 
+// Top bar from the client brief (Dec 2026): three brands with drop-downs, then Contact.
+// `children` is the drop-down exactly as briefed; `extra` pages also sit in the brand's sub-menu.
 export const nav = [
-  { label: 'Team Outliers', href: '/team-outliers' },
-  { label: 'Northern Outliers', href: '/northern-outliers' },
-  { label: 'Consulting', href: '/consulting' },
-  { label: 'The Method', href: '/method' },
-  { label: 'Team', href: '/team' },
+  {
+    label: 'Team Outliers', href: '/team-outliers', overview: 'Overview',
+    children: [
+      { label: 'Performance', href: '/team-outliers/performance' },
+      { label: 'Physiotherapy', href: '/team-outliers/physiotherapy' },
+      { label: 'Online Programmes', href: '/team-outliers/online-programmes' },
+      { label: 'Meet the Team', href: '/team-outliers/meet-the-team' },
+      { label: 'About', href: '/team-outliers/about' },
+    ],
+    extra: [{ label: 'Classes', href: '/team-outliers/classes', after: 'Performance' }],
+  },
+  {
+    label: 'Northern Outliers', href: '/northern-outliers', overview: 'Overview',
+    children: [
+      { label: 'Rugby Pathway', href: '/northern-outliers#pathway' },
+      { label: 'Meet the Coaches', href: '/northern-outliers/meet-the-coaches' },
+      { label: 'Sessions & Dates', href: '/northern-outliers#dates' },
+      { label: 'Sign Up', href: '/northern-outliers/sign-up' },
+    ],
+    extra: [
+      { label: 'Parent Information', href: '/northern-outliers/parent-information', after: 'Sessions & Dates' },
+      { label: 'FAQs', href: '/northern-outliers/faqs', after: 'Parent Information' },
+    ],
+  },
+  {
+    label: 'Consulting', href: '/consulting', overview: 'Overview',
+    children: [
+      { label: 'Clubs', href: '/consulting/clubs' },
+      { label: 'Schools', href: '/consulting/schools' },
+      { label: 'Coach Education', href: '/consulting/coach-education' },
+      { label: 'Enquire', href: '/consulting/enquire' },
+    ],
+    extra: [] as { label: string; href: string; after: string }[],
+  },
+];
+
+// A brand's full page list for its sub-menu: overview, the drop-down, plus extra pages in place.
+export const subPages = (g: (typeof nav)[number]) => {
+  const list = [{ label: g.overview, href: g.href }, ...g.children];
+  for (const e of g.extra) list.splice(list.findIndex((l) => l.label === e.after) + 1, 0, { label: e.label, href: e.href });
+  return list;
+};
+
+// Pages outside the three brands (footer and mobile menu).
+export const navMore = [
+  { label: 'The Outliers Method', href: '/method' },
   { label: 'Shop', href: '/shop' },
+  { label: 'Contact', href: '/contact' },
 ];

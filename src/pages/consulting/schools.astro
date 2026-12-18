@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/page/PageHero.astro';
+import SubNav from '../../components/page/SubNav.astro';
+import Img from '../../components/site/Img.astro';
+import CtaStrip from '../../components/site/CtaStrip.astro';
+import { consulting, brand } from '../../data/site';
+import { consultingPages } from '../../data/consultingPages';
+const p = consultingPages.schools;
+---
+<Base title={p.seo} description={`${p.lead} ${p.focus}`} image="co-circle">
+  <PageHero kicker={`Consulting · ${p.kicker}`} title={p.title} lead={p.lead} img="co-circle" pos="50% 45%" slash={false}
+    cta={[{ label: 'Enquire', href: consultingPages.enquire.href }]} />
+  <SubNav strand="consulting" current={p.href} />
+
+  <section class="light section">
+    <div class="wrap split">
+      <figure class="photo split__photo cut-r" data-reveal><Img name="no-circle" alt="Young athletes working through a movement session with an Outliers coach" pos="32% 50%" /></figure>
+      <div class="stack">
+        <p class="label kicker" data-reveal>01 · {p.kicker}</p>
+        <h2 class="h-2" data-reveal>{p.heading}</h2>
+        <p class="lead" style="font-weight:500" data-reveal>{p.focus}</p>
+        <p class="mute prose" data-reveal>{p.body}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark section band">
+    <span class="band__slash" aria-hidden="true"></span>
+    <div class="wrap band__in">
+      <p class="statement band__q" data-reveal>{consulting.lead}</p>
+      <p class="lead mute band__sub" data-reveal>{p.support}</p>
+    </div>
+  </section>
+
+  <CtaStrip title={consulting.workTitle} text={consulting.work} actions={[{ label: 'Enquire', href: consultingPages.enquire.href }]} tel={brand.phone} />
+</Base>
+<style>
+  .band { position: relative; overflow: hidden; isolation: isolate; }
+  /* The toolkit's 25° line, kept to the right edge so it never crosses the words */
+  .band__slash { position: absolute; top: -10%; bottom: -10%; left: 90%; width: 12px; background: var(--c-coral); transform: skewX(calc(-1 * var(--slash))); transform-origin: 50% 100%; z-index: -1; }
+  .band__in { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: var(--sp-6); align-items: end; padding-right: calc(var(--gutter) + 7vw); }
+  .band__q { font-size: clamp(1.5rem, 1rem + 2vw, 2.75rem); line-height: 1.2; font-weight: 600; }
+  @media (max-width: 900px) {
+    .band__in { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); padding-right: var(--gutter); }
+    .band__slash { display: none; }
+    .band__q { border-left: 4px solid var(--c-coral); padding-left: var(--sp-2); }
+  }
+</style>

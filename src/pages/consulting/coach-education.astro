@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/page/PageHero.astro';
+import SubNav from '../../components/page/SubNav.astro';
+import Img from '../../components/site/Img.astro';
+import CtaStrip from '../../components/site/CtaStrip.astro';
+import { consulting, brand } from '../../data/site';
+import { consultingPages } from '../../data/consultingPages';
+const p = consultingPages.coachEducation;
+---
+<Base title={p.seo} description={p.lead} image="no-talk">
+  <PageHero kicker={`Consulting · ${p.kicker}`} title={p.title} lead={p.lead} img="no-talk" pos="60% 40%" slash={63}
+    cta={[{ label: 'Enquire', href: consultingPages.enquire.href }]} />
+  <SubNav strand="consulting" current={p.href} />
+
+  <section class="light section">
+    <div class="wrap split">
+      <figure class="photo split__photo cut-r" data-reveal><Img name="workshop" alt="An Outliers workshop for athletes, coaches and parents" pos="50% 60%" /></figure>
+      <div class="stack">
+        <p class="label kicker" data-reveal>01 · {p.kicker}</p>
+        <h2 class="h-2" data-reveal>{p.heading}</h2>
+        <h3 class="label topics__t" data-reveal>{p.topicsTitle}</h3>
+        <ul class="ticks topics" data-reveal>{p.topics.map((t) => <li>{t}</li>)}</ul>
+        <p class="lead" style="font-weight:500" data-reveal>{p.empower}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark section method">
+    <div class="method__pat pattern" aria-hidden="true"></div>
+    <div class="wrap method__in">
+      <p class="statement" data-reveal>{consulting.text[1]}</p>
+      <a href="/method" class="btn btn--coral" data-reveal>The Outliers Method</a>
+    </div>
+  </section>
+
+  <CtaStrip title={consulting.workTitle} text={consulting.work} actions={[{ label: 'Enquire', href: consultingPages.enquire.href }]} tel={brand.phone} />
+</Base>
+<style>
+  .topics__t { margin-top: var(--sp-1); }
+  .topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem var(--sp-3); width: 100%; }
+  .topics li + li { margin-top: 0; }
+  .method { position: relative; overflow: hidden; isolation: isolate; }
+  .method__pat { position: absolute; top: 0; bottom: 0; right: 0; width: 32%; --pat: 50px; background-color: rgba(255, 97, 87, 0.16); clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%); z-index: -1; }
+  .method__in { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-4); }
+  .method__in .statement { max-width: 40ch; }
+  @media (max-width: 900px) { .method__pat { width: 55%; height: 40%; top: auto; } }
+  @media (max-width: 520px) { .topics { grid-template-columns: minmax(0, 1fr); } }
+</style>

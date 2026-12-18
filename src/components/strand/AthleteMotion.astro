@@ -23,14 +23,14 @@ import { method } from '../../data/site';
   .am__cv { display: block; width: 100%; aspect-ratio: 16 / 7.6; }
   .am__labels { position: relative; height: 5.5rem; margin-top: 0.75rem; border-top: 1px solid var(--c-line); }
   .am__label { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.2rem; padding-top: 0.8rem; width: 26%; transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
-  .am__label::before { content: ''; position: absolute; top: -1px; left: 50%; width: 36px; height: 3px; margin-left: -18px; background: var(--c-coral); transform: skewX(-14deg); }
+  .am__label::before { content: ''; position: absolute; top: -1px; left: 50%; width: 36px; height: 3px; margin-left: -18px; background: var(--c-coral); transform: skewX(calc(-1 * var(--slash))); }
   .am__n { font-family: var(--f-display); font-style: italic; font-weight: 900; color: var(--c-coral); font-size: 1.1rem; line-height: 1; }
   .am__t { font-family: var(--f-display); font-style: italic; font-weight: 900; text-transform: uppercase; font-variation-settings: 'wdth' 115; font-size: clamp(0.95rem, 0.6rem + 0.8vw, 1.35rem); line-height: 1; }
   .am__s { color: var(--c-mute); font-size: 0.62rem; }
   .am[data-state='pre'] .am__label, .am[data-state='run'] .am__label { opacity: 0; transform: translate(-50%, 8px); }
   .am__replay { position: absolute; right: 0; top: 0; padding: 0.45rem 0.7rem; border: 1px solid var(--c-line); color: var(--c-white); }
   .am__replay:hover { color: var(--c-coral); border-color: var(--c-coral); }
-  @media (max-width: 520px) { .am__s { display: none; } .am__labels { height: 4.6rem; } .am__t { font-size: 0.85rem; } .am__label { width: 30%; } }
+  @media (max-width: 520px) { .am__s { display: none; } .am__labels { height: 5.2rem; } .am__t { font-size: 0.8rem; line-height: 1.05; } .am__label { width: 22%; } }
 </style>
 <script>
   import { createAthlete, T_END } from '../../scripts/athlete.js';

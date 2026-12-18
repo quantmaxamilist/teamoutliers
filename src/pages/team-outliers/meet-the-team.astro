@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/page/PageHero.astro';
+import SubNav from '../../components/page/SubNav.astro';
+import PersonCard from '../../components/page/PersonCard.astro';
+import CtaStrip from '../../components/site/CtaStrip.astro';
+import { team, brand } from '../../data/site';
+import { toTeam } from '../../data/teamOutliers';
+
+// Team Outliers staff only (Evie Tonkin moves to the Northern Outliers coaches page).
+const byName = (n: string) => team.people.find((p) => p.name === n)!;
+const title = (n: string) => n.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+const people = [
+  {
+    ...byName('CHRIS DOWNHAM'), photo: 'chris-portrait',
+    contact: [{ label: `Call Chris ${brand.phone.display}`, href: `tel:${brand.phone.tel}` }, { label: brand.email, href: `mailto:${brand.email}` }],
+  },
+  {
+    ...byName('LUCY DOWNHAM'), photo: 'lucy-portrait',
+    contact: [{ label: `Call Lucy ${brand.physioPhone.display}`, href: `tel:${brand.physioPhone.tel}` }],
+  },
+  {
+    ...byName('SHERYL COULTAS'), photo: 'sheryl-portrait',
+    contact: [{ label: toTeam.ctas.contact, href: '/contact' }],
+  },
+];
+---
+<Base title="Meet the Team - Outliers" description={toTeam.intro} image="coach-barbell">
+  <PageHero kicker="Team Outliers · Meet the Team" title={toTeam.heading} lead={toTeam.intro} img="coach-barbell" pos="50% 40%" slash={84} />
+  <SubNav strand="team-outliers" current="/team-outliers/meet-the-team" />
+
+  <section class="light section" aria-label="The Team Outliers team">
+    <div class="wrap people">
+      {people.map((p) => (
+        <PersonCard name={title(p.name)} role={p.role || undefined} img={p.photo} bio={p.p} contact={p.contact} size="lg" />
+      ))}
+    </div>
+  </section>
+
+  <CtaStrip
+    actions={[{ label: toTeam.ctas.book, href: '/contact' }, { label: 'Explore Team Outliers', href: '/team-outliers' }]}
+    tel={brand.phone} />
+</Base>
+<style>
+  .people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-4); align-items: start; }
+  @media (max-width: 1100px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 680px) { .people { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+</style>

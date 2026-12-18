@@ -1,5 +1,5 @@
 :root {
-  /* Brand: sampled from the old site's Astra globals (#010101 / #ff6157) and the logo files */
+  /* Brand: Outliers Identity Toolkit (Feb 2025): red #ff6157, black, white */
   --c-black: #010101;
   --c-stage: #0c0c0d;
   --c-stage-2: #161618;
@@ -12,15 +12,15 @@
   --c-mute: rgba(255, 255, 255, 0.66);
   --c-mute-dark: rgba(1, 1, 1, 0.62);
 
-  /* The slash: the angle of the stroke through the Outliers "O" */
-  --slash: 14deg;
-  --slash-x: 18%;
+  /* The toolkit's diagonal line: 25° from vertical, following the direction of movement */
+  --slash: 25deg;
+  --slash-x: 22%;
 
-  /* Type */
-  --f-display: 'Archivo Variable', 'Arial Black', sans-serif;
-  --f-text: 'Geist Sans', system-ui, sans-serif;
-  --f-mono: 'Geist Mono', ui-monospace, monospace;
-  --display-wdth: 118;
+  /* Type: Poppins across everything (toolkit); headlines Bold Italic, uppercase */
+  --f-display: 'Poppins', 'Arial', sans-serif;
+  --f-text: 'Poppins', system-ui, sans-serif;
+  --f-mono: 'Poppins', system-ui, sans-serif;
+  --display-wdth: 100;
 
   --fs-hero: clamp(2.125rem, 4.4vw, 5.75rem);
   --fs-display-1: clamp(2.5rem, 1rem + 5.6vw, 7.5rem);

@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/page/PageHero.astro';
+import SubNav from '../../components/page/SubNav.astro';
+import PersonCard from '../../components/page/PersonCard.astro';
+import CtaStrip from '../../components/site/CtaStrip.astro';
+import { brand, northern } from '../../data/site';
+import { noTitles, noCoaches, noHome } from '../../data/northernPages';
+const href = '/northern-outliers/meet-the-coaches';
+---
+<Base title={noTitles.coaches} description={`${noCoaches.intro} ${northern.intro}`} image="no-coach-talk">
+  <PageHero kicker="Northern Outliers" title={noCoaches.title} lead={noCoaches.intro} img="no-coach-talk" pos="50% 8%" slash={90} />
+  <SubNav strand="northern-outliers" current={href} />
+
+  <section class="light section" aria-labelledby="coaches-h">
+    <h2 id="coaches-h" class="sr-only">{noCoaches.title}</h2>
+    <div class="wrap lead3">
+      {noCoaches.featured.map((c) => <PersonCard name={c.name} role={c.role} img={c.img} bio={c.bio} size="lg" />)}
+    </div>
+  </section>
+
+  <section class="dark section" aria-label="More Northern Outliers coaches">
+    <div class="wrap squad">
+      {noCoaches.squad.map((c) => <PersonCard name={c.name} img={c.img} />)}
+      <a href="/northern-outliers/sign-up" class="squad__join" data-reveal>
+        <span class="squad__pat pattern" aria-hidden="true"></span>
+        <span class="label">{noHome.heading}</span>
+        <span class="btn btn--black">{noCoaches.signUp}</span>
+      </a>
+    </div>
+  </section>
+
+  <CtaStrip actions={[{ label: noCoaches.signUp, href: '/northern-outliers/sign-up' }, { label: noCoaches.contact, href: '/contact?package=northern-outliers' }]}
+    tel={{ label: noHome.callLabel, display: brand.phone.display, tel: brand.phone.tel }} />
+</Base>
+<style>
+  .lead3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-4); align-items: start; }
+  .squad { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-3); }
+  .squad__join { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: var(--sp-2); aspect-ratio: 4 / 5; padding: var(--sp-3); background: var(--c-coral); color: var(--c-black); }
+  .squad__pat { position: absolute; inset: 0; z-index: -1; --pat: 44px; background-color: rgba(1, 1, 1, 0.14); }
+  .squad__join:hover .btn { background: var(--c-white); color: var(--c-black); }
+  @media (max-width: 1100px) {
+    .squad { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .squad__join { grid-column: 1 / -1; aspect-ratio: auto; min-height: 9rem; flex-direction: row; justify-content: space-between; align-items: center; }
+  }
+  @media (max-width: 900px) {
+    .lead3 { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+    .lead3 :global(.pc) { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--sp-3); align-items: start; }
+  }
+  @media (max-width: 700px) {
+    .squad { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-2); }
+    .squad__join { grid-column: auto; aspect-ratio: 4 / 5; min-height: 0; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: var(--sp-2); }
+  }
+  @media (max-width: 560px) {
+    .lead3 :global(.pc) { display: flex; }
+    .lead3 :global(.pc__photo) { aspect-ratio: 1 / 1; }
+  }
+</style>

@@ -1,14 +1,18 @@
 ---
+// Inner-page hero: the photo runs full-bleed under a see-through shade, with the toolkit's
+// 25° coral diagonal (slash = its left position in %, or false so it never crosses a face).
+// Optional brand logo (e.g. Northern Outliers) above the title.
 import Img from '../site/Img.astro';
-interface Props { kicker: string; title: string; lead?: string; img: string; pos?: string; cta?: { label: string; href: string; ext?: boolean }[] }
-const { kicker, title, lead, img, pos, cta = [] } = Astro.props;
+interface Props { kicker: string; title: string; lead?: string; img: string; pos?: string; logo?: { src: string; alt: string; w: number; h: number }; slash?: number | false; cta?: { label: string; href: string; ext?: boolean }[] }
+const { kicker, title, lead, img, pos, logo, slash = 58, cta = [] } = Astro.props;
 ---
 <section class="ph">
   <div class="ph__photo photo" data-wipe>
-    <Img name={img} eager sizes="(max-width: 760px) 100vw, 60vw" pos={pos} />
+    <Img name={img} eager sizes="100vw" pos={pos} />
   </div>
-  <span class="ph__slash" aria-hidden="true"></span>
+  {slash !== false && <span class="ph__slash" aria-hidden="true" style={`left:${slash}%`}></span>}
   <div class="wrap ph__in">
+    {logo && <img class="ph__logo" src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />}
     <p class="label ph__kicker">{kicker}</p>
     <h1 class="h-hero ph__title" data-split>{title}</h1>
     {lead && <p class="lead ph__lead">{lead}</p>}
@@ -20,22 +24,28 @@ const { kicker, title, lead, img, pos, cta = [] } = Astro.props;
   </div>
 </section>
 <style>
-  .ph { position: relative; min-height: min(78svh, 760px); display: flex; align-items: flex-end; background: var(--c-black); overflow: hidden; padding-top: var(--header-h); }
-  .ph__photo { position: absolute; top: 0; bottom: 0; right: 0; width: 62%; clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
-  .ph__photo::after { background: linear-gradient(90deg, rgba(1,1,1,0.55), rgba(1,1,1,0) 45%), linear-gradient(180deg, rgba(1,1,1,0) 60%, rgba(1,1,1,0.45)); }
-  .ph__slash { position: absolute; top: 0; bottom: 0; right: 0; width: 62%; background: var(--c-coral); clip-path: polygon(calc(22% - 14px) 0, calc(22% - 4px) 0, -4px 100%, -14px 100%); }
-  .ph__in { position: relative; padding-block: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-3); }
+  .ph { position: relative; min-height: min(80svh, 780px); display: flex; align-items: flex-end; background: var(--c-black); overflow: hidden; padding-top: var(--header-h); isolation: isolate; }
+  .ph__photo { position: absolute; inset: 0; z-index: -1; }
+  .ph__photo::after { background:
+      linear-gradient(90deg, rgba(1,1,1,0.82) 0%, rgba(1,1,1,0.55) 34%, rgba(1,1,1,0) 64%),
+      linear-gradient(180deg, rgba(1,1,1,0.5) 0%, rgba(1,1,1,0) 26%, rgba(1,1,1,0) 62%, rgba(1,1,1,0.7) 100%); }
+  /* Coral band at the toolkit's 25° angle, leaning with the direction of movement */
+  .ph__slash { position: absolute; top: -5%; bottom: -5%; left: 58%; width: 14px; background: var(--c-coral); transform: skewX(calc(-1 * var(--slash))); transform-origin: 50% 100%; z-index: -1; }
+  .ph__in { position: relative; padding-block: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-3); align-items: flex-start; }
+  .ph__in > * { max-width: min(48ch, 50%); }
+  .ph__logo { width: min(420px, 100%); height: auto; margin-bottom: var(--sp-1); }
   .ph__kicker { color: var(--c-coral); }
-  .ph__in > * { max-width: min(46ch, 42%); }
-  .ph__title { font-size: var(--fs-display-2); max-width: min(14ch, 44%); }
-  .ph__lead { max-width: 46ch; color: var(--c-mute); }
+  .ph__title { font-size: var(--fs-display-2); max-width: min(15ch, 52%); text-shadow: 0 2px 24px rgba(1,1,1,0.35); }
+  .ph__lead { color: rgba(255,255,255,0.86); text-shadow: 0 1px 12px rgba(1,1,1,0.5); }
   .ph__cta { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-1); }
   @media (max-width: 760px) {
     .ph { min-height: 0; display: block; padding-top: var(--header-h); }
-    .ph__photo { position: relative; width: 100%; height: 46vh; clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%); }
-    .ph__slash { display: none; }
+    .ph__photo { position: relative; inset: auto; height: 44vh; min-height: 260px; z-index: 0; }
+    .ph__photo::after { background: linear-gradient(180deg, rgba(1,1,1,0) 55%, rgba(1,1,1,0.85) 100%); }
+    .ph__slash { top: var(--header-h); bottom: auto; height: 44vh; min-height: 260px; left: 78% !important; width: 10px; z-index: 1; }
     .ph__in { padding-block: var(--sp-4) var(--sp-5); }
     .ph__in > *, .ph__title { max-width: none; }
     .ph__title { font-size: clamp(1.625rem, 8.2vw, 2.75rem); }
+    .ph__logo { width: min(300px, 80%); }
   }
 </style>

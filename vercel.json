@@ -84,7 +84,12 @@
     },
     {
       "source": "/about-us",
-      "destination": "/team",
+      "destination": "/team-outliers/meet-the-team",
+      "permanent": true
+    },
+    {
+      "source": "/team",
+      "destination": "/team-outliers/meet-the-team",
       "permanent": true
     },
     {

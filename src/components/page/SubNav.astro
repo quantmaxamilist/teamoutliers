@@ -1,0 +1,34 @@
+---
+// Sticky-free sub-menu under a strand hero: the strand's own pages, current one underlined.
+import { nav, subPages } from '../../data/site';
+interface Props { strand: 'team-outliers' | 'northern-outliers' | 'consulting'; current?: string }
+const { strand, current } = Astro.props;
+const group = nav.find((n) => n.href === `/${strand}`)!;
+const items = subPages(group);
+---
+<nav class="sn" aria-label={`${group.label} pages`}>
+  <div class="wrap sn__in">
+    <span class="label sn__brand">{group.label}</span>
+    <ul class="sn__list">
+      {items.map((i) => (
+        <li><a href={i.href} class:list={['sn__link', { 'is-current': i.href === current }]} aria-current={i.href === current ? 'page' : undefined}>{i.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</nav>
+<style>
+  .sn { background: var(--c-black); border-bottom: 1px solid var(--c-line); }
+  .sn__in { display: flex; align-items: center; gap: var(--sp-4); min-height: 58px; }
+  .sn__brand { color: var(--c-coral); white-space: nowrap; }
+  .sn__list { display: flex; gap: clamp(1rem, 2.2vw, 2rem); overflow-x: auto; scrollbar-width: none; }
+  .sn__list::-webkit-scrollbar { display: none; }
+  .sn__link { position: relative; display: block; padding-block: 1.05rem; font-size: 0.9rem; font-weight: 500; color: var(--c-mute); white-space: nowrap; transition: color var(--dur-fast); }
+  .sn__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--c-coral); transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease-out); }
+  .sn__link:hover, .sn__link.is-current { color: var(--c-white); }
+  .sn__link:hover::after, .sn__link.is-current::after { transform: scaleX(1); }
+  @media (max-width: 760px) {
+    .sn__in { gap: var(--sp-2); padding-right: 0; }
+    .sn__brand { display: none; }
+    .sn__list { padding-right: var(--gutter); }
+  }
+</style>

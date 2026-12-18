@@ -18,7 +18,8 @@
 | /schools-and-clubs/ | /consulting |
 | /the-outliers-method-methodology/ | /method |
 | /methodology/ | /method |
-| /about-us/ | /team |
+| /about-us/ | /team-outliers/meet-the-team |
+| /team/ | /team-outliers/meet-the-team |
 | /contact-us/ | /contact |
 | /terms-and-conditions/ | /terms |
 | /privacy-policy-2/ | /privacy |

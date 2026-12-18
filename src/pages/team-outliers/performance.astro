@@ -1,0 +1,156 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/page/PageHero.astro';
+import SubNav from '../../components/page/SubNav.astro';
+import Steps from '../../components/page/Steps.astro';
+import Img from '../../components/site/Img.astro';
+import CtaStrip from '../../components/site/CtaStrip.astro';
+import { home, online, services, classesPage, consulting, testimonials, brand } from '../../data/site';
+import { toPerformance } from '../../data/teamOutliers';
+
+const { bespoke } = online;
+const classes = services.classes.filter((c) => c.when);
+const who = [
+  { img: 'track-trio', pos: '50% 35%', alt: 'Chris Downham with two young runners at the track' },
+  { img: 'to-u18', pos: '50% 30%', alt: 'A young Outliers athlete at an England Rugby Women’s Pathway U18 event' },
+  { img: 'wall-group', pos: '50% 40%', alt: 'Adult members of a class in front of the Outliers wall' },
+].map((w, i) => ({ ...w, label: toPerformance.whoParts[i] }));
+const quotes = ['Joe Todd', 'Tim Humphries', 'Andrew Carruthers'].map((n) => testimonials.find((t) => t.name === n)!);
+const enquire = '/contact?package=bespoke-coaching';
+---
+<Base title="Performance Coaching - Outliers" description={toPerformance.promise + ' ' + home.bespoke} image="rl-player">
+  <PageHero kicker="Team Outliers · Performance" title={toPerformance.heading} lead={toPerformance.promise} img="rl-player" pos="50% 12%" slash={88}
+    cta={[{ label: toPerformance.ctas.enquire, href: enquire }, { label: toPerformance.ctas.online, href: '/team-outliers/online-programmes' }]} />
+  <SubNav strand="team-outliers" current="/team-outliers/performance" />
+
+  <section class="light section" aria-labelledby="built-h">
+    <div class="wrap split">
+      <div class="stack">
+        <p class="label kicker" data-reveal>{bespoke.sub}</p>
+        <h2 id="built-h" class="h-2" data-reveal>{home.bespokeTitle}</h2>
+        <p class="statement" data-reveal>{toPerformance.what}</p>
+        <p class="lead mute" data-reveal>{home.bespoke}</p>
+      </div>
+      <figure class="photo split__photo cut-l" data-reveal><Img name="coach-girl-bar" alt="Chris Downham coaching a young athlete through a barbell movement" pos="50% 40%" /></figure>
+    </div>
+  </section>
+
+  <section class="white section" aria-labelledby="offer-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="stack">
+          <p class="label kicker" data-reveal>Performance</p>
+          <h2 id="offer-h" class="h-2" data-reveal>What we offer</h2>
+        </div>
+        <p class="lead" data-reveal>{bespoke.text[2]}</p>
+      </div>
+      <div class="cards">
+        <article class="card" data-reveal>
+          <p class="label kicker">{bespoke.sub}</p>
+          <h3>{bespoke.title}</h3>
+          <p>{services.programmes[1].text}</p>
+          <ul class="ticks">{services.programmes[1].bullets.map((b) => <li>{b}</li>)}</ul>
+          <a href={enquire} class="btn btn--black">{bespoke.cta}</a>
+        </article>
+        <article class="card" data-reveal>
+          <p class="label kicker">{brand.classesWhere}</p>
+          <h3>{services.classesTitle}</h3>
+          <p>{services.classesLead}</p>
+          <ul class="times">
+            {classes.map((c) => <li><span class="label">{c.when}</span><span>{c.name}</span></li>)}
+          </ul>
+          <p class="card__price"><span class="label mute">{classesPage.intro.title}</span><span class="price">{classesPage.intro.price}</span></p>
+          <a href="/team-outliers/classes" class="btn btn--black">{services.classesCta}</a>
+        </article>
+        <article class="card" data-reveal>
+          <p class="label kicker">{consulting.title}</p>
+          <h3>Athletic development</h3>
+          <p>{toPerformance.athletic}</p>
+          <p class="mute">{consulting.blocks[0].p[0]}</p>
+          <a href="/consulting" class="btn btn--black">Explore Consulting</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark section" aria-labelledby="who-h">
+    <div class="wrap">
+      <div class="who__head">
+        <p class="label kicker" data-reveal>Who it’s for</p>
+        <h2 id="who-h" class="sr-only">Who it’s for</h2>
+        <p class="statement" data-reveal>{toPerformance.who}</p>
+      </div>
+      <ul class="who">
+        {who.map((w, i) => (
+          <li class="who__item" data-reveal>
+            <figure class="photo who__photo"><Img name={w.img} alt={w.alt} pos={w.pos} sizes="(max-width: 760px) 100vw, 33vw" /></figure>
+            <p class="who__label"><span class="label">{String(i + 1).padStart(2, '0')}</span>{w.label}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="light section" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="stack">
+          <p class="label kicker" data-reveal>{bespoke.title}</p>
+          <h2 id="how-h" class="h-2" data-reveal>How it works</h2>
+        </div>
+        <p class="lead mute" data-reveal>{bespoke.text[1]}</p>
+      </div>
+      <Steps items={toPerformance.steps} />
+      <p class="how__more" data-reveal>{bespoke.text[3]}</p>
+    </div>
+  </section>
+
+  <section class="dark section" aria-labelledby="q-h">
+    <div class="wrap">
+      <div class="q__head">
+        <p class="label kicker" data-reveal>{home.testimonialsKicker}</p>
+        <h2 id="q-h" class="h-2" data-reveal>{home.testimonialsTitle}</h2>
+      </div>
+      <div class="q">
+        {quotes.map((t) => (
+          <figure class="q__card" data-reveal>
+            <blockquote class="q__text">“{t.quote}”</blockquote>
+            <figcaption class="q__by">{t.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaStrip
+    actions={[{ label: toPerformance.ctas.enquire, href: enquire }, { label: toPerformance.ctas.online, href: '/team-outliers/online-programmes' }]}
+    tel={brand.phone} />
+</Base>
+<style>
+  .times { display: grid; border-top: 2px solid var(--c-black); }
+  .times li { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--c-line-dark); font-weight: 600; }
+  .times .label { color: var(--c-coral-deep); }
+  .card__price { display: flex; flex-direction: column; gap: 0.4rem; }
+  .card__price .price { font-size: 1.6rem; }
+
+  .who__head { display: flex; flex-direction: column; gap: var(--sp-2); margin-bottom: var(--sp-5); max-width: 52ch; }
+  .who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+  .who__item { display: flex; flex-direction: column; gap: var(--sp-2); }
+  .who__photo { aspect-ratio: 4 / 4.6; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 36px), calc(100% - 36px) 100%, 0 100%); }
+  .who__label { display: flex; flex-direction: column; gap: 0.3rem; font-family: var(--f-display); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: 1.3rem; line-height: 1.1; }
+  .who__label .label { color: var(--c-coral); font-style: normal; }
+
+  .how__more { margin-top: var(--sp-5); max-width: 70ch; font-weight: 500; border-left: 4px solid var(--c-coral); padding-left: var(--sp-2); }
+
+  .q__head { display: flex; flex-direction: column; gap: var(--sp-2); margin-bottom: var(--sp-5); }
+  .q { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); align-items: start; }
+  .q__card { background: var(--c-stage-2); border-top: 4px solid var(--c-coral); padding: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-3); }
+  .q__text { line-height: 1.65; }
+  .q__by { font-family: var(--f-display); font-style: italic; font-weight: 700; text-transform: uppercase; color: var(--c-coral); }
+
+  @media (max-width: 900px) {
+    .who, .q { grid-template-columns: minmax(0, 1fr); }
+    .who__photo { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 520px) { .q__card { padding: var(--sp-3); } }
+</style>

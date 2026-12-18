@@ -1,12 +1,16 @@
 ---
 import Img from '../site/Img.astro';
-import { home, testimonials } from '../../data/site';
+import { home, testimonials as all } from '../../data/site';
+// pick: names to show, in that order (default: all). kicker/title override the homepage wording.
+interface Props { pick?: string[]; kicker?: string; title?: string }
+const { pick, kicker = home.testimonialsKicker, title = home.testimonialsTitle } = Astro.props;
+const testimonials = pick ? pick.map((n) => all.find((t) => t.name === n)!).filter(Boolean) : all;
 ---
 <section class="tst dark section" aria-labelledby="tst-h">
   <div class="wrap tst__head">
     <div>
-      <p class="label tst__kicker" data-reveal>{home.testimonialsKicker}</p>
-      <h2 id="tst-h" class="h-2" data-reveal>{home.testimonialsTitle}</h2>
+      <p class="label tst__kicker" data-reveal>{kicker}</p>
+      <h2 id="tst-h" class="h-2" data-reveal>{title}</h2>
     </div>
     <div class="tst__nav" data-reveal>
       <button class="tst__btn" data-tst-prev aria-label="Previous testimonial">←</button>

@@ -1,0 +1,30 @@
+---
+// Closing call-to-action band in brand red with the toolkit pattern. Buttons are passed in,
+// so each page can point at its own next step (form pre-set, sign-up, phone).
+import { home } from '../../data/site';
+interface Props { title?: string; text?: string; actions: { label: string; href: string; ext?: boolean }[]; tel?: { label: string; display: string; tel: string } }
+const { title = home.talkTitle, text = home.talk, actions, tel } = Astro.props;
+---
+<section class="cta coral">
+  <div class="cta__pat pattern" aria-hidden="true"></div>
+  <div class="wrap cta__in">
+    <h2 class="h-2" data-reveal>{title}</h2>
+    <div class="cta__body" data-reveal>
+      <p class="lead">{text}</p>
+      <div class="cta__actions">
+        {actions.map((a, i) => <a href={a.href} class:list={['btn', i ? 'btn--white' : 'btn--black']} target={a.ext ? '_blank' : undefined} rel={a.ext ? 'noopener' : undefined}>{a.label}</a>)}
+      </div>
+      {tel && <a href={`tel:${tel.tel}`} class="cta__phone"><span class="label">{tel.label}</span><strong>{tel.display}</strong></a>}
+    </div>
+  </div>
+</section>
+<style>
+  .cta { position: relative; overflow: hidden; padding-block: var(--sp-7); isolation: isolate; }
+  .cta__pat { position: absolute; top: 0; bottom: 0; right: 0; width: 38%; --pat: 54px; background-color: rgba(1, 1, 1, 0.16); clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%); z-index: -1; }
+  .cta__in { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); align-items: end; }
+  .cta__body .lead { max-width: 46ch; font-weight: 500; }
+  .cta__actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
+  .cta__phone { display: inline-flex; flex-direction: column; line-height: 1.2; margin-top: var(--sp-3); }
+  .cta__phone strong { font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: var(--fs-display-3); }
+  @media (max-width: 760px) { .cta__in { grid-template-columns: minmax(0, 1fr); } .cta__pat { width: 60%; opacity: 0.7; } }
+</style>

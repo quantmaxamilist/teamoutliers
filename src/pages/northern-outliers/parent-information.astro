@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/page/PageHero.astro';
+import SubNav from '../../components/page/SubNav.astro';
+import Img from '../../components/site/Img.astro';
+import CtaStrip from '../../components/site/CtaStrip.astro';
+import NextSession from '../../components/site/NextSession.astro';
+import { brand, northern } from '../../data/site';
+import { noTitles, noParents, noHome } from '../../data/northernPages';
+const href = '/northern-outliers/parent-information';
+const ext = { target: '_blank', rel: 'noopener' };
+// Who / where / when: age groups and club from northern.intro, session pattern from northern.datesLead.
+const facts = [
+  { k: 'Who', v: `${noHome.ages[0]} · ${noHome.ages[1]}` },
+  { k: 'Where', v: noHome.ages[2] },
+  { k: 'When', v: northern.datesLead },
+];
+---
+<Base title={noTitles.parents} description={`${noParents.reassurance} ${northern.intro}`} image="no-circle">
+  <PageHero kicker="Northern Outliers" title={noParents.title} lead={noParents.reassurance} img="no-circle" pos="50% 45%" slash={70} />
+  <SubNav strand="northern-outliers" current={href} />
+
+  {/* WHAT TO EXPECT */}
+  <section class="light section">
+    <div class="wrap split">
+      <div class="stack">
+        <h2 class="h-2" data-reveal>{noParents.expectTitle}</h2>
+        <p class="statement" data-reveal>{northern.text[0]}</p>
+        <dl class="facts" data-reveal>
+          {facts.map((f) => <div><dt class="label">{f.k}</dt><dd>{f.v}</dd></div>)}
+        </dl>
+        <div class="expect__cta" data-reveal>
+          <NextSession />
+          <a href="/northern-outliers#dates" class="ulink label">{noHome.seeDates}</a>
+        </div>
+      </div>
+      <figure class="photo split__photo cut-l" data-reveal><Img name="no-built" alt="Northern Outliers players gathered on the pitch with a coach in a Built Northern, Built Different shirt" pos="50% 50%" /></figure>
+    </div>
+  </section>
+
+  {/* COMMUNICATION */}
+  <section class="dark section">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h-2" data-reveal>{noParents.commsTitle}</h2>
+        <p class="lead mute" data-reveal>{northern.joinTitle}</p>
+      </div>
+      <ul class="cards comms">
+        <li class="card" data-reveal>
+          <h3>Spond</h3>
+          <a href={northern.spond} class="ulink comms__link" {...ext}>{northern.spondLabel}</a>
+          <a href={northern.signup} class="btn btn--coral" {...ext}>{northern.signupLabel}</a>
+        </li>
+        <li class="card" data-reveal>
+          <h3>Questions</h3>
+          <a class="ulink comms__link" href={`tel:${brand.phone.tel}`}>{brand.phone.label} – {brand.phone.display}</a>
+          <a href={`tel:${brand.phone.tel}`} class="btn btn--white">{noHome.callLabel}</a>
+        </li>
+        <li class="card" data-reveal>
+          <h3>Email</h3>
+          <a class="ulink comms__link" href={`mailto:${brand.email}`}>{brand.email}</a>
+          <a href={`mailto:${brand.email}`} class="btn btn--white">Email Chris</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaStrip actions={[{ label: noHome.contactCta, href: '/contact?package=northern-outliers' }]}
+    tel={{ label: noHome.callLabel, display: brand.phone.display, tel: brand.phone.tel }} />
+</Base>
+<style>
+  .facts { margin: var(--sp-2) 0 0; border-top: 2px solid var(--c-black); align-self: stretch; }
+  .facts div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--sp-2); padding: 0.9rem 0; border-bottom: 1px solid var(--c-line-dark); }
+  .facts dt { color: var(--c-coral-deep); padding-top: 0.25rem; }
+  .facts dd { margin: 0; font-weight: 600; }
+  .expect__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .expect__cta .ulink { font-weight: 600; }
+  .comms__link { font-weight: 600; font-size: 1.05rem; overflow-wrap: anywhere; margin-bottom: var(--sp-2); }
+  @media (max-width: 420px) { .facts div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; } }
+</style>

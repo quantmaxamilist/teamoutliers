@@ -29,7 +29,7 @@ void main() {
   vec2 uv = vUv;
   vec2 base = (uv - 0.5) * 0.95 / uZoom + 0.5 + (uMouse - 0.5) * vec2(-0.014, 0.01);
 
-  float t = 0.2493;
+  float t = 0.4663; // tan(25°): the toolkit diagonal
   float s = (uv.x * uRes.x + (1.0 - uv.y) * uRes.y * t) / (uRes.x + uRes.y * t);
   float w = 0.07;
   float f = uP * (1.0 + 2.0 * w) - w;

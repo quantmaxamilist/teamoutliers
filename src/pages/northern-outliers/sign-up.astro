@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/page/PageHero.astro';
+import SubNav from '../../components/page/SubNav.astro';
+import CtaStrip from '../../components/site/CtaStrip.astro';
+import NextSession from '../../components/site/NextSession.astro';
+import { brand, northern } from '../../data/site';
+import { noTitles, noSignUp, noHome } from '../../data/northernPages';
+const href = '/northern-outliers/sign-up';
+const ext = { target: '_blank', rel: 'noopener' };
+const f = noSignUp.fields;
+---
+<Base title={noTitles.signUp} description={`${northern.joinTitle}. ${northern.intro}`} image="no-catch">
+  <PageHero kicker="Northern Outliers" title={noSignUp.title} lead={northern.intro} img="no-catch" pos="50% 30%" slash={88}
+    cta={[{ label: northern.signupLabel, href: northern.signup, ext: true }]} />
+  <SubNav strand="northern-outliers" current={href} />
+
+  <section class="light section">
+    <div class="wrap su">
+      <div class="su__info">
+        <h2 class="h-3" data-reveal>{northern.joinTitle}</h2>
+        <div class="su__spond" data-reveal>
+          <a href={northern.signup} class="btn btn--coral" {...ext}>{northern.signupLabel}</a>
+          <a href={northern.spond} class="ulink" {...ext}>{northern.spondLabel}</a>
+        </div>
+        <a href="#form" class="su__or" data-reveal>{northern.spondOr} <span aria-hidden="true">↓</span></a>
+        <dl class="su__list" data-reveal>
+          <div><dt class="label">Dates</dt><dd><NextSession /> <a href="/northern-outliers#dates" class="ulink su__dates">{noHome.seeDates}</a></dd></div>
+          <div><dt class="label">Questions</dt><dd><a class="ulink" href={`tel:${brand.phone.tel}`}>{brand.phone.label} – {brand.phone.display}</a></dd></div>
+          <div><dt class="label">Email</dt><dd><a class="ulink" href={`mailto:${brand.email}`}>{brand.email}</a></dd></div>
+        </dl>
+      </div>
+
+      <form id="form" class="su__form" action={`mailto:${brand.email}?subject=${encodeURIComponent(noSignUp.title)}`} method="post" enctype="text/plain" data-signup-form>
+        <h3 class="h-3">{noSignUp.formTitle}</h3>
+        <div class="su__row">
+          <label><span class="label">{f.parent} *</span><input name="parent_name" autocomplete="name" required /></label>
+          <label><span class="label">{f.player} *</span><input name="player_name" autocomplete="off" required /></label>
+        </div>
+        <div class="su__row">
+          <label><span class="label">{f.age} *</span><input name="player_age" type="number" inputmode="numeric" min="1" required /></label>
+          <label><span class="label">{f.club}</span><input name="club_or_school" autocomplete="off" /></label>
+        </div>
+        <div class="su__row">
+          <label><span class="label">{f.email} *</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label><span class="label">{f.phone} *</span><input name="phone" type="tel" autocomplete="tel" required /></label>
+        </div>
+        <label><span class="label">{f.medical}</span><textarea name="medical_or_injury_notes" rows="5"></textarea></label>
+        <label class="su__check"><input type="checkbox" name="parent_or_guardian" value="yes" required /><span>{noSignUp.guardian}. *</span></label>
+        <label class="su__check"><input type="checkbox" name="consent" value="yes" required /><span>Yes, I agree with the <a class="ulink" href="/privacy">privacy policy</a> and <a class="ulink" href="/terms">terms and conditions</a>. *</span></label>
+        <button type="submit" class="btn btn--black">{noSignUp.submit}</button>
+        <p class="su__done" role="status" data-signup-done hidden>Thank you. Your email app should open with this registration, ready to send to {brand.email}.</p>
+      </form>
+    </div>
+  </section>
+
+  <CtaStrip actions={[{ label: noHome.contactCta, href: '/contact?package=northern-outliers' }]}
+    tel={{ label: noHome.callLabel, display: brand.phone.display, tel: brand.phone.tel }} />
+</Base>
+<style>
+  /* Form styling follows contact/ContactBlock.astro */
+  .su { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--sp-6); align-items: start; }
+  .su__info { display: flex; flex-direction: column; gap: var(--sp-3); align-items: flex-start; position: sticky; top: calc(var(--header-h) + var(--sp-3)); }
+  .su__info .h-3 { max-width: 20ch; }
+  .su__spond { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .su__spond .ulink { font-weight: 600; overflow-wrap: anywhere; }
+  .su__or { font-weight: 600; color: var(--c-coral-deep); }
+  .su__or:hover { color: var(--c-black); }
+  .su__list { margin: var(--sp-2) 0 0; border-top: 2px solid var(--c-black); align-self: stretch; }
+  .su__list div { padding: 0.9rem 0; border-bottom: 1px solid var(--c-line-dark); }
+  .su__list dt { color: var(--c-coral-deep); margin-bottom: 0.35rem; }
+  .su__list dd { margin: 0; font-weight: 600; font-size: 1.05rem; overflow-wrap: anywhere; }
+  .su__list dd :global(.ns) { margin-right: var(--sp-2); vertical-align: middle; }
+  .su__dates { display: inline-block; margin-top: 0.5rem; }
+  .su__form { background: var(--c-white); padding: clamp(1.25rem, 3vw, 2.5rem); display: flex; flex-direction: column; gap: var(--sp-3); border-top: 4px solid var(--c-coral); scroll-margin-top: calc(var(--header-h) + var(--sp-3)); }
+  .su__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3); }
+  .su__form > label, .su__row label { display: flex; flex-direction: column; gap: 0.4rem; }
+  .su__form input:not([type='checkbox']), .su__form textarea { font: inherit; padding: 0.8rem 0.9rem; border: 1.5px solid rgba(1,1,1,0.25); background: var(--c-paper); border-radius: 0; color: var(--c-black); width: 100%; }
+  .su__form input:focus, .su__form textarea:focus { outline: none; border-color: var(--c-coral); background: var(--c-white); }
+  .su__check { flex-direction: row !important; align-items: flex-start; gap: 0.6rem !important; font-size: 0.92rem; }
+  .su__check input { margin-top: 0.25rem; accent-color: var(--c-coral); flex: none; }
+  .su__form .btn { align-self: flex-start; }
+  .su__done { padding: var(--sp-2); background: var(--c-paper); border-left: 4px solid var(--c-coral); font-weight: 500; overflow-wrap: anywhere; }
+  @media (max-width: 900px) {
+    .su { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+    .su__info { position: static; }
+  }
+  @media (max-width: 520px) { .su__row { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-signup-form]');
+  const done = form?.querySelector<HTMLElement>('[data-signup-done]');
+  // The browser hands the form to the email app; show a note so parents know what happens next.
+  form?.addEventListener('submit', () => { if (done) done.hidden = false; });
+</script>

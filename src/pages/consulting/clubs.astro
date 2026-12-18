@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/page/PageHero.astro';
+import SubNav from '../../components/page/SubNav.astro';
+import Img from '../../components/site/Img.astro';
+import CtaStrip from '../../components/site/CtaStrip.astro';
+import { consulting, brand } from '../../data/site';
+import { consultingPages } from '../../data/consultingPages';
+const p = consultingPages.clubs;
+---
+<Base title={p.seo} description={`${p.lead} ${p.work}`} image="no-girls-drill">
+  <PageHero kicker={`Consulting · ${p.kicker}`} title={p.title} lead={p.lead} img="no-girls-drill" pos="60% 4%" slash={80}
+    cta={[{ label: 'Enquire', href: consultingPages.enquire.href }]} />
+  <SubNav strand="consulting" current={p.href} />
+
+  <section class="light section">
+    <div class="wrap split split--rev">
+      <figure class="photo split__photo cut-l" data-reveal><Img name="rugby-tackle" alt="Young players working on tackle technique" pos="50% 40%" /></figure>
+      <div class="stack">
+        <p class="label kicker" data-reveal>01 · {p.kicker}</p>
+        <h2 class="h-2" data-reveal>{p.heading}</h2>
+        <p class="lead" style="font-weight:500" data-reveal>{p.work}</p>
+        <p class="mute prose" data-reveal>{p.support}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark section sports">
+    <div class="sports__pat pattern" aria-hidden="true"></div>
+    <div class="wrap sports__in">
+      <h2 class="h-1 sports__t" data-reveal>{p.sports}</h2>
+      <p class="lead mute" data-reveal>{consulting.text[0]}</p>
+    </div>
+  </section>
+
+  <CtaStrip title={consulting.workTitle} text={consulting.work} actions={[{ label: 'Enquire', href: consultingPages.enquire.href }]} tel={brand.phone} />
+</Base>
+<style>
+  .sports { position: relative; overflow: hidden; isolation: isolate; }
+  .sports__pat { position: absolute; top: 0; bottom: 0; left: 0; width: 30%; --pat: 50px; background-color: rgba(255, 97, 87, 0.16); clip-path: polygon(0 0, 100% 0, 70% 100%, 0 100%); z-index: -1; }
+  .sports__in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: var(--sp-6); align-items: end; }
+  .sports__t { overflow-wrap: break-word; }
+  @media (max-width: 900px) {
+    .sports__in { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+    .sports__pat { width: 55%; height: 45%; bottom: auto; }
+  }
+</style>

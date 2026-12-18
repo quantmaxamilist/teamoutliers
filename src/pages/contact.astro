@@ -1,12 +1,47 @@
 ---
+// Compact photo top so the form sits near the fold, then details + form, then the three brands.
 import Base from '../layouts/Base.astro';
+import Img from '../components/site/Img.astro';
 import ContactBlock from '../components/contact/ContactBlock.astro';
-import { titles, contact } from '../data/site';
+import CtaStrip from '../components/site/CtaStrip.astro';
+import { titles, contact, hub, strands } from '../data/site';
+import { contactPage } from '../data/consultingPages';
 ---
-<Base title={titles.contact} description={contact.lead}>
-  <div class="contact-top"></div>
-  <ContactBlock h1 title="Contact us" lead={contact.lead} />
+<Base title={titles.contact} description={contact.lead} image="coach-barbell">
+  <section class="ct">
+    <div class="ct__photo photo" data-wipe><Img name="coach-barbell" eager sizes="100vw" pos="62% 18%" alt="" /></div>
+    <span class="ct__slash" aria-hidden="true"></span>
+    <div class="wrap ct__in">
+      <p class="label kicker">{strands.map((s) => s.name).join(' · ')}</p>
+      <h1 class="h-hero ct__title" data-split>Contact us</h1>
+      <p class="lead ct__lead">{contact.lead}</p>
+    </div>
+  </section>
+
+  <ContactBlock id="form" />
+
+  <CtaStrip title={contactPage.endTitle} text={hub.supportLine}
+    actions={strands.map((s, i) => ({ label: hub.cards[i].cta, href: s.href }))} />
 </Base>
 <style>
-  .contact-top { height: var(--header-h); background: var(--c-black); }
+  .ct { position: relative; min-height: min(62svh, 600px); display: flex; align-items: flex-end; background: var(--c-black); color: var(--c-white); overflow: hidden; padding-top: var(--header-h); isolation: isolate; }
+  .ct__photo { position: absolute; inset: 0; z-index: -1; }
+  .ct__photo::after { background:
+      linear-gradient(90deg, rgba(1,1,1,0.86) 0%, rgba(1,1,1,0.6) 36%, rgba(1,1,1,0) 66%),
+      linear-gradient(180deg, rgba(1,1,1,0.5) 0%, rgba(1,1,1,0) 30%, rgba(1,1,1,0) 60%, rgba(1,1,1,0.6) 100%); }
+  .ct__slash { position: absolute; top: -5%; bottom: -5%; left: 66%; width: 14px; background: var(--c-coral); transform: skewX(calc(-1 * var(--slash))); transform-origin: 50% 100%; z-index: -1; }
+  .ct__in { padding-block: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
+  .ct__in > * { max-width: min(46ch, 48%); }
+  .ct__in > .kicker { max-width: none; }
+  .ct__title { font-size: var(--fs-display-2); }
+  .ct__lead { color: rgba(255,255,255,0.86); text-shadow: 0 1px 12px rgba(1,1,1,0.5); }
+  @media (max-width: 760px) {
+    .ct { min-height: 0; display: block; }
+    .ct__photo { position: relative; inset: auto; height: 34vh; min-height: 220px; z-index: 0; }
+    .ct__photo::after { background: linear-gradient(180deg, rgba(1,1,1,0) 55%, rgba(1,1,1,0.85) 100%); }
+    .ct__slash { top: var(--header-h); bottom: auto; height: 34vh; min-height: 220px; left: 82%; width: 10px; }
+    .ct__in { padding-block: var(--sp-4); }
+    .ct__in > * { max-width: none; }
+    .ct__title { font-size: clamp(1.625rem, 8.2vw, 2.75rem); }
+  }
 </style>

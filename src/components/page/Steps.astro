@@ -1,0 +1,24 @@
+---
+// Numbered steps ("How it works"), laid along the toolkit diagonal on wide screens.
+interface Props { items: { t: string; d?: string }[] }
+const { items } = Astro.props;
+---
+<ol class="steps" style={`--n:${items.length}`}>
+  {items.map((s, i) => (
+    <li class="steps__item" data-reveal>
+      <span class="steps__n">{String(i + 1).padStart(2, '0')}</span>
+      <h3 class="steps__t">{s.t}</h3>
+      {s.d && <p class="steps__d">{s.d}</p>}
+    </li>
+  ))}
+</ol>
+<style>
+  .steps { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--sp-3); counter-reset: s; }
+  .steps__item { position: relative; padding-top: var(--sp-3); border-top: 4px solid var(--c-coral); display: flex; flex-direction: column; gap: var(--sp-1); }
+  .steps__n { font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: var(--fs-display-3); line-height: 1; color: var(--c-coral); }
+  :global(.light) .steps__n, :global(.white) .steps__n { color: var(--c-coral-deep); }
+  .steps__t { font-family: var(--f-display); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: 1.15rem; line-height: 1.15; }
+  .steps__d { opacity: 0.8; }
+  @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+</style>

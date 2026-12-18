@@ -1,69 +1,127 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/page/PageHero.astro';
-import StrandBar from '../../components/page/StrandBar.astro';
+import SubNav from '../../components/page/SubNav.astro';
 import Img from '../../components/site/Img.astro';
-import EnquiryBand from '../../components/site/EnquiryBand.astro';
-import { titles, classesPage, services } from '../../data/site';
+import CtaStrip from '../../components/site/CtaStrip.astro';
+import { titles, classesPage, services, brand } from '../../data/site';
+import { toClasses } from '../../data/teamOutliers';
 const { intro, sc, soon } = classesPage;
+const book = '/contact?package=classes';
+// Timetable rows from services.classes ("Mondays | 9am-10am" → day + time).
+const rows = services.classes.map((c) => {
+  const [day, time] = c.when ? c.when.split(' | ') : [c.name.replace('Coming soon ', ''), ''];
+  return { day, time, name: c.when ? c.name : soon.title, soon: !c.when };
+});
 ---
-<Base title={titles.classes} description={`When: ${intro.when} Where: ${intro.where}`}>
-  <PageHero kicker="Team Outliers · Classes" title={services.classesTitle} lead={services.classesLead} img="class-women" pos="50% 40%"
-    cta={[{ label: 'Sign Up', href: '/contact?package=classes' }]} />
-  <StrandBar current="team-outliers" />
+<Base title={titles.classes} description={`${services.classesLead} ${intro.title}: ${intro.when}. Where: ${intro.where}.`} image="class-women">
+  <PageHero kicker="Team Outliers · Classes" title={toClasses.heading} lead={services.classesLead} img="class-women" pos="50% 15%" slash={false}
+    cta={[{ label: intro.cta, href: book }, { label: 'Timetable', href: '#timetable' }]} />
+  <SubNav strand="team-outliers" current="/team-outliers/classes" />
 
-  <section class="light section">
+  <section class="light section" aria-labelledby="intro-h">
     <div class="wrap split">
       <div class="stack">
-        <h2 class="h-2" data-reveal>{intro.title}</h2>
+        <p class="label kicker" data-reveal>01 — {services.classes[0].when}</p>
+        <h2 id="intro-h" class="h-2" data-reveal>{intro.title}</h2>
         <dl class="facts" data-reveal>
           <div><dt class="label">When</dt><dd>{intro.when}</dd></div>
           <div><dt class="label">Where</dt><dd>{intro.where}</dd></div>
           <div><dt class="label">Suitable for</dt><dd>{intro.suitable}</dd></div>
         </dl>
         <div class="prose" data-reveal>{intro.text.map((t) => <p>{t}</p>)}</div>
-        <p class="note" data-reveal>{intro.note}</p>
-        <p class="price" data-reveal>{intro.price}</p>
-        <p class="mute" data-reveal>{intro.signup}</p>
-        <a href="/contact?package=classes" class="btn btn--black" data-reveal>{intro.cta}</a>
       </div>
-      <div class="pair">
-        <figure class="photo cut-l" data-reveal><Img name="class-women" alt="Three women engaged in a workout session in a gym, focusing on strength and balance." /></figure>
-        <figure class="photo cut-r" data-reveal><Img name="barbell" alt="Athlete tightening barbell plates in a gym, emphasizing fitness and strength." /></figure>
-      </div>
+      <figure class="photo split__photo cut-l" data-reveal><Img name="wall-group-2" alt="A class group in front of the Outliers wall" pos="50% 45%" /></figure>
     </div>
   </section>
 
-  <section class="dark section">
+  <section class="dark section" aria-labelledby="sc-h">
     <div class="wrap split split--rev">
       <div class="stack">
-        <p class="label kicker" data-reveal>{sc.when}</p>
-        <h2 class="h-2" data-reveal>{sc.title}</h2>
+        <p class="label kicker" data-reveal>02 — {sc.when}</p>
+        <h2 id="sc-h" class="h-2" data-reveal>{sc.title}</h2>
         <div class="prose mute" data-reveal>{sc.text.map((t) => <p>{t}</p>)}</div>
-        <a href="/contact?package=classes" class="btn btn--coral" data-reveal>{sc.cta}</a>
+        <a href={book} class="btn btn--coral" data-reveal>{sc.cta}</a>
       </div>
-      <figure class="photo split__photo wide cut-r" data-reveal><Img name="gym-coaching" alt="A coached strength and conditioning session" /></figure>
+      <figure class="photo split__photo cut-r" data-reveal><Img name="gym-coaching" alt="A coached strength and conditioning session" pos="60% 40%" /></figure>
     </div>
   </section>
 
-  <section class="white section">
-    <div class="wrap soon">
-      <p class="label kicker" data-reveal>{soon.sub}</p>
-      <h2 class="h-2" data-reveal>{soon.title}</h2>
+  <section class="white section soon" aria-labelledby="soon-h">
+    <div class="wrap soon__in">
+      <div class="stack">
+        <p class="label kicker" data-reveal>03 — {soon.sub}</p>
+        <h2 id="soon-h" class="h-2" data-reveal>{soon.title}</h2>
+      </div>
       <div class="prose lead" data-reveal>{soon.text.map((t) => <p>{t}</p>)}</div>
     </div>
   </section>
 
-  <EnquiryBand package="classes" />
+  <section id="timetable" class="dark section" aria-labelledby="tt-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="stack">
+          <p class="label kicker" data-reveal>{brand.facility}</p>
+          <h2 id="tt-h" class="h-2" data-reveal>Timetable &amp; prices</h2>
+        </div>
+        <p class="lead mute" data-reveal>{intro.note}</p>
+      </div>
+      <table class="tt" data-reveal>
+        <thead><tr><th class="label">Day</th><th class="label">Time</th><th class="label">Class</th><th class="label">Price</th></tr></thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr class:list={{ 'is-soon': r.soon }}>
+              <td class="tt__day">{r.day}</td>
+              <td>{r.time}</td>
+              <td class="tt__name">{r.name}</td>
+              <td>
+                {i === 0 && <span class="tt__price">{intro.price}</span>}
+                {i === 1 && <a href={book} class="ulink tt__link">{sc.cta} →</a>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div class="tt__foot" data-reveal>
+        <p>{intro.signup}</p>
+        <a href={book} class="btn btn--coral">{intro.cta}</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaStrip
+    title={toClasses.cta}
+    actions={[{ label: toClasses.cta, href: book }, { label: 'Explore performance coaching', href: '/team-outliers/performance' }]}
+    tel={brand.phone} />
 </Base>
 <style>
   .facts { display: grid; gap: 0; border-top: 2px solid var(--c-black); width: 100%; margin: 0; }
   .facts div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--sp-2); padding: 0.75rem 0; border-bottom: 1px solid var(--c-line-dark); }
   .facts dt { color: var(--c-coral-deep); padding-top: 0.2rem; }
   .facts dd { margin: 0; font-weight: 600; }
-  .note { font-weight: 600; border-left: 4px solid var(--c-coral); padding-left: var(--sp-2); }
-  .pair { display: grid; gap: var(--sp-2); }
-  .pair .photo { aspect-ratio: 3 / 2; }
-  .soon { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+  .soon__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-5); align-items: end; }
+
+  .tt { width: 100%; border-collapse: collapse; border-top: 2px solid var(--c-coral); }
+  .tt th { text-align: left; color: var(--c-coral); padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--c-line); }
+  .tt td { padding: 1.4rem 1rem 1.4rem 0; border-bottom: 1px solid var(--c-line); vertical-align: top; }
+  .tt__day { font-family: var(--f-display); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: 1.35rem; line-height: 1.1; }
+  .tt__name { font-weight: 600; }
+  .tt__price { font-weight: 600; }
+  .tt__link { color: var(--c-coral); font-weight: 600; }
+  .tt .is-soon td { color: var(--c-mute); }
+  .tt__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3); margin-top: var(--sp-5); }
+  .tt__foot p { max-width: 60ch; font-weight: 500; }
+
+  @media (max-width: 900px) {
+    .soon__in { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+  }
+  @media (max-width: 640px) {
+    .tt thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .tt, .tt tbody, .tt tr, .tt td { display: block; }
+    .tt tr { padding: 1.1rem 0; border-bottom: 1px solid var(--c-line); }
+    .tt td { padding: 0.15rem 0; border: 0; }
+    .tt td:empty { display: none; }
+  }
   @media (max-width: 520px) { .facts div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; } }
 </style>

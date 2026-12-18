@@ -2,15 +2,16 @@
 // Strand page hero: copy on the left, the strand's signature animation on the right (slot),
 // over a dimmed full-bleed photo.
 import Img from '../site/Img.astro';
-interface Props { kicker: string; title: string; lead?: string; img?: string; pos?: string; cta?: { label: string; href: string; ext?: boolean }[] }
-const { kicker, title, lead, img, pos, cta = [] } = Astro.props;
+interface Props { kicker: string; title: string; lead?: string; img?: string; pos?: string; logo?: { src: string; alt: string; w: number; h: number }; cta?: { label: string; href: string; ext?: boolean }[] }
+const { kicker, title, lead, img, pos, logo, cta = [] } = Astro.props;
 ---
 <section class="mh">
   {img && <div class="mh__bg" aria-hidden="true"><Img name={img} eager sizes="100vw" alt="" pos={pos} /></div>}
   <div class="wrap mh__grid">
     <div class="mh__copy">
+      {logo && <img class="mh__logo" src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />}
       <p class="label mh__kicker">{kicker}</p>
-      <h1 class="h-hero mh__title" data-split>{title}</h1>
+      <h1 class:list={['h-hero mh__title', { 'sr-only': logo }]} data-split={logo ? undefined : true}>{title}</h1>
       {lead && <p class="lead mh__lead">{lead}</p>}
       {cta.length > 0 && (
         <div class="mh__cta">
@@ -32,6 +33,7 @@ const { kicker, title, lead, img, pos, cta = [] } = Astro.props;
   .mh__grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--sp-5); align-items: center; }
   .mh__copy { display: flex; flex-direction: column; gap: var(--sp-3); }
   .mh__kicker { color: var(--c-coral); }
+  .mh__logo { width: min(380px, 90%); height: auto; }
   .mh__title { font-size: var(--fs-display-2); }
   .mh__lead { color: var(--c-mute); max-width: 46ch; }
   .mh__cta { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-1); }

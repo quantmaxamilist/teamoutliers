@@ -2,36 +2,63 @@
 import Base from '../layouts/Base.astro';
 import MotionHero from '../components/page/MotionHero.astro';
 import RugbyPlay from '../components/strand/RugbyPlay.astro';
-import StrandBar from '../components/page/StrandBar.astro';
+import SubNav from '../components/page/SubNav.astro';
 import Img from '../components/site/Img.astro';
-import EnquiryBand from '../components/site/EnquiryBand.astro';
+import CtaStrip from '../components/site/CtaStrip.astro';
 import Marquee from '../components/site/Marquee.astro';
 import NextSession from '../components/site/NextSession.astro';
-import { titles, northern, home } from '../data/site';
+import { titles, northern, home, brand } from '../data/site';
+import { noHome, noCoaches, noTestimonials } from '../data/northernPages';
 const ext = { target: '_blank', rel: 'noopener' };
+const coachesHref = '/northern-outliers/meet-the-coaches';
+// Teaser: a handful of the coaches with photos, in the brief's order.
+const teaser = [...noCoaches.featured.slice(0, 1), noCoaches.squad[0], noCoaches.featured[2], noCoaches.squad[1], noCoaches.squad[7]];
 ---
-<Base title={titles.northern} description={northern.visionLead + northern.vision}>
-  <MotionHero kicker="02 — Northern Outliers · Rugby" title="Northern Outliers" lead={northern.intro} img="rugby-drill" pos="40% 50%"
+<Base title={titles.northern} description={northern.visionLead + ' ' + northern.vision}>
+  <MotionHero kicker="02 — Northern Outliers · Rugby" title={noHome.heading} lead={northern.intro} img="rugby-drill" pos="40% 50%"
+    logo={{ src: '/img/northern-outliers-logo-white.png', alt: 'Northern Outliers', w: 2000, h: 545 }}
     cta={[{ label: northern.signupLabel, href: northern.signup, ext: true }, { label: 'Block dates', href: '#dates' }]}>
     <RugbyPlay />
   </MotionHero>
-  <StrandBar current="northern-outliers" />
+  <SubNav strand="northern-outliers" current="/northern-outliers" />
   {/* Slogan from the club's own squad photo (built-northern-built-different) */}
   <Marquee items={['Built Northern', 'Built Different']} tone="coral" />
 
+  {/* WHAT IT IS */}
   <section class="light section">
     <div class="wrap split">
       <div class="stack">
         <p class="label kicker" data-reveal>{northern.visionLead}</p>
         <p class="statement" data-reveal>{northern.vision}</p>
-        <div class="prose" data-reveal>{northern.text.map((t) => <p>{t}</p>)}</div>
-        <div class="prose mute" data-reveal>{northern.pathway.map((t) => <p>{t}</p>)}</div>
+        <div class="prose" data-reveal><p>{noHome.open}</p><p>{northern.text[0]}</p></div>
+        <div class="what__cta" data-reveal>
+          <a href={northern.signup} class="btn btn--black" {...ext}>{noHome.signUp}</a>
+          <a href="#dates" class="ulink label">{noHome.seeDates}</a>
+          <a href={coachesHref} class="ulink label">{noHome.meetCoaches}</a>
+        </div>
       </div>
       <figure class="photo split__photo wide cut-l" data-reveal><Img name="northern-squad" alt="The Northern Outliers squad: Built Northern, Built Different" /></figure>
     </div>
   </section>
 
-  <section id="dates" class="dark section">
+  {/* PATHWAY */}
+  <section id="pathway" class="dark section">
+    <div class="wrap split split--rev">
+      <div class="stack">
+        <h2 class="h-2" data-reveal>{noHome.pathwayTitle}</h2>
+        <p class="lead" data-reveal>{northern.pathway[0]}</p>
+        <p class="mute" data-reveal>{northern.pathway[1]}</p>
+        <ul class="ages" data-reveal>{noHome.ages.map((a) => <li class="label">{a}</li>)}</ul>
+      </div>
+      <figure class="photo split__photo cut-r" data-reveal><Img name="no-coach-handoff" alt="A Northern Outliers coach handing the ball to a player at Penrith RUFC" pos="40% 50%" /></figure>
+    </div>
+    <ol class="wrap bridge" aria-label="Where Northern Outliers sits" data-reveal>
+      {noHome.bridge.map((b, i) => <li class:list={['bridge__step', { 'is-us': i === 1 }]}><span>{b}</span></li>)}
+    </ol>
+  </section>
+
+  {/* DATES */}
+  <section id="dates" class="white section">
     <div class="wrap">
       <div class="sec-head">
         <div class="stack">
@@ -40,7 +67,7 @@ const ext = { target: '_blank', rel: 'noopener' };
         </div>
         <div class="stack">
           <p class="lead mute" data-reveal>{northern.datesLead}</p>
-          <NextSession tone="dark" />
+          <NextSession />
         </div>
       </div>
       <p class="label mute" data-reveal>{northern.datesIntro}</p>
@@ -57,17 +84,18 @@ const ext = { target: '_blank', rel: 'noopener' };
         <div class="join__cta">
           <a href={northern.signup} class="btn btn--coral" {...ext}>{northern.signupLabel}</a>
           <a href={northern.spond} class="ulink" {...ext}>{northern.spondLabel}</a>
-          <span class="mute">{northern.spondOr}</span>
+          <a href="/northern-outliers/sign-up#form" class="ulink mute">{northern.spondOr}</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="white section">
+  {/* WHAT MAKES NORTHERN OUTLIERS DIFFERENT */}
+  <section class="dark section">
     <div class="wrap">
       <div class="sec-head">
         <h2 class="h-2" data-reveal>{northern.diffTitle}</h2>
-        <p class="lead" data-reveal>{northern.diffLead}</p>
+        <p class="lead mute" data-reveal>{northern.diffLead}</p>
       </div>
       <p class="label kicker" data-reveal>{northern.holisticTitle}</p>
       <ol class="cs">
@@ -75,21 +103,60 @@ const ext = { target: '_blank', rel: 'noopener' };
           <li data-reveal>
             <span class="cs__c">{p.t.charAt(0)}</span>
             <h3 class="h-3" style="font-size:1.5rem">{p.t}</h3>
-            <p>{p.d}</p>
+            <p class="mute">{p.d}</p>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <section class="dark gal" aria-label="Northern Outliers photos">
-    <div class="gal__grid">
-      {northern.gallery.map((g, i) => (
-        <figure class={`photo gal__i gal__i--${i}`} data-reveal><Img name={g} alt={`Northern Outliers training, photo ${i + 1} of ${northern.gallery.length}`} sizes="(max-width: 760px) 50vw, 33vw" /></figure>
-      ))}
+  {/* COACHES TEASER */}
+  <section class="white section">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h-2" data-reveal>{noCoaches.title}</h2>
+        <div class="stack">
+          <p class="lead" data-reveal>{noCoaches.intro}</p>
+          <a href={coachesHref} class="btn btn--black" data-reveal>{noHome.meetCoaches}</a>
+        </div>
+      </div>
+      <ul class="tease">
+        {teaser.map((c) => (
+          <li data-reveal>
+            <a href={coachesHref} class="tease__a">
+              <span class="photo tease__photo"><Img name={c.img!} alt="" sizes="(max-width: 760px) 50vw, 20vw" /></span>
+              <span class="tease__name">{c.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
+  {/* TESTIMONIALS */}
+  <section class="dark section" aria-labelledby="no-tst">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="stack">
+          <p class="label kicker" data-reveal>{home.testimonialsKicker}</p>
+          <h2 id="no-tst" class="h-2" data-reveal>What parents say</h2>
+        </div>
+      </div>
+      <div class="tst">
+        {noTestimonials.map((t) => (
+          <figure class="tst__card" data-reveal>
+            <blockquote class="tst__quote">“{t.quote}”</blockquote>
+            <figcaption class="tst__by">
+              {t.img && <span class="tst__face photo"><Img name={t.img} alt="" sizes="64px" /></span>}
+              <strong>{t.name}</strong>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* SHOP */}
   <section class="light section">
     <div class="wrap shop">
       <div class="stack">
@@ -97,46 +164,84 @@ const ext = { target: '_blank', rel: 'noopener' };
         <p class="lead" data-reveal>{northern.shopText}</p>
         <div class="shop__cta" data-reveal>
           <a href="/shop" class="btn btn--black">{northern.shopCta}</a>
-          <a href={northern.shop} class="ulink label" {...ext}>All kit on Halbro Sportswear ↗</a>
+          <a href={northern.shop} class="ulink label" {...ext}>{noHome.halbroCta}</a>
         </div>
       </div>
       <figure class="shop__kit" data-reveal><Img name="kit" alt="Northern Outliers kit: shirts, hoodie and shorts" sizes="(max-width: 900px) 100vw, 55vw" /></figure>
     </div>
   </section>
 
-  <EnquiryBand package="northern-outliers" />
+  {/* WANT TO TALK */}
+  <CtaStrip actions={[{ label: noHome.contactCta, href: '/contact?package=northern-outliers' }]}
+    tel={{ label: noHome.callLabel, display: brand.phone.display, tel: brand.phone.tel }} />
 </Base>
 <style>
-  .cal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; margin-top: var(--sp-2); background: var(--c-line); border: 2px solid var(--c-line); }
-  .cal li { background: var(--c-stage); padding: var(--sp-3); display: flex; flex-direction: column; gap: 0.5rem; min-height: 9rem; }
-  .cal__m { font-family: var(--f-display); font-style: italic; font-weight: 900; text-transform: uppercase; font-variation-settings: 'wdth' 125; font-size: var(--fs-display-3); line-height: 1; color: var(--c-coral); }
+  .what__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-1); }
+  .what__cta .ulink { font-weight: 600; }
+
+  .ages { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--sp-1); }
+  .ages li { padding: 0.55rem 0.9rem; border: 1.5px solid var(--c-line); color: var(--c-white); }
+  .bridge { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--sp-6); }
+  .bridge__step { position: relative; display: flex; align-items: center; min-height: 5.5rem; padding: var(--sp-2) var(--sp-4) var(--sp-2) var(--sp-3); border-block: 1.5px solid var(--c-line); font-family: var(--f-display); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: clamp(1rem, 0.7rem + 1vw, 1.5rem); line-height: 1.1; color: var(--c-mute); }
+  .bridge__step + .bridge__step::before { content: ''; position: absolute; left: -4px; top: -1.5px; bottom: -1.5px; width: 8px; background: var(--c-coral); transform: skewX(calc(-1 * var(--slash))); }
+  .bridge__step.is-us { background: var(--c-coral); color: var(--c-black); border-color: var(--c-coral); clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%); padding-inline: 14%; justify-content: center; text-align: center; }
+  .bridge__step:last-child { justify-content: flex-end; text-align: right; }
+  .bridge__step.is-us::before, .bridge__step.is-us + .bridge__step::before { display: none; }
+
+  .cal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; margin-top: var(--sp-2); background: var(--c-line-dark); border: 2px solid var(--c-line-dark); }
+  .cal li { background: var(--c-paper); padding: var(--sp-3); display: flex; flex-direction: column; gap: 0.5rem; min-height: 9rem; }
+  .cal__m { font-family: var(--f-display); font-style: italic; font-weight: 900; text-transform: uppercase; font-variation-settings: 'wdth' 125; font-size: var(--fs-display-3); line-height: 1; color: var(--c-coral-deep); }
   .cal__d { font-weight: 600; font-size: 1.1rem; }
-  .cal .is-off { background: var(--c-stage-2); }
-  .cal .is-off .cal__m, .cal .is-off .cal__d { color: var(--c-mute); }
-  .join { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--sp-4); align-items: center; margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid var(--c-line); }
+  .cal .is-off { background: var(--c-white); }
+  .cal .is-off .cal__m, .cal .is-off .cal__d { color: var(--c-mute-dark); }
+  .join { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--sp-4); align-items: center; margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid var(--c-line-dark); }
   .join__cta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
   .join__cta .ulink { font-weight: 600; overflow-wrap: anywhere; }
+
   .cs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-3); }
-  .cs li { display: flex; flex-direction: column; gap: var(--sp-2); padding-top: var(--sp-3); border-top: 2px solid var(--c-black); }
+  .cs li { display: flex; flex-direction: column; gap: var(--sp-2); padding-top: var(--sp-3); border-top: 2px solid var(--c-coral); }
   .cs__c { font-family: var(--f-display); font-style: italic; font-weight: 900; font-variation-settings: 'wdth' 125; font-size: var(--fs-display-1); line-height: 0.8; color: var(--c-coral); }
-  .gal__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: clamp(140px, 18vw, 300px); gap: 4px; }
-  .gal__i--0 { grid-column: span 3; grid-row: span 2; }
-  .gal__i--1, .gal__i--2 { grid-column: span 3; }
-  .gal__i--3 { grid-column: span 2; }
-  .gal__i--4 { grid-column: span 2; }
-  .gal__i--5 { grid-column: span 2; }
-  .shop { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: var(--sp-5); align-items: center; }
+
+  .tease { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); }
+  .tease__a { display: flex; flex-direction: column; gap: 0.75rem; }
+  .tease__photo { display: block; aspect-ratio: 4 / 5; }
+  .tease__photo :global(img) { object-position: 50% 20%; transition: transform var(--dur-slow) var(--ease-out); }
+  .tease__a:hover .tease__photo :global(img) { transform: scale(1.04); }
+  .tease__name { font-family: var(--f-display); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: 1.05rem; line-height: 1.1; }
+  .tease li:nth-child(even) { margin-top: var(--sp-5); }
+
+  .tst { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+  .tst__card { background: var(--c-stage-2); padding: var(--sp-4); display: flex; flex-direction: column; justify-content: space-between; gap: var(--sp-4); border-top: 4px solid var(--c-coral); }
+  .tst__quote { font-size: 1.02rem; line-height: 1.6; }
+  .tst__by { display: flex; align-items: center; gap: var(--sp-2); }
+  .tst__face { width: 56px; height: 56px; flex: none; border-radius: 50%; overflow: hidden; }
+  .tst__face::after { display: none; }
+
+  .shop { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--sp-5); align-items: center; }
   .shop__cta { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; }
   .shop__kit { background: var(--c-white); padding: var(--sp-3); }
   .shop__kit :global(img) { width: 100%; }
+  @media (max-width: 1100px) {
+    .tst { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+  }
   @media (max-width: 900px) {
     .cal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cal li { min-height: 0; }
     .join, .shop { grid-template-columns: minmax(0, 1fr); }
     .cs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .gal__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 42vw; }
-    .gal__grid > * { grid-column: span 1 !important; grid-row: span 1 !important; }
-    .gal__i--0 { grid-column: span 2 !important; }
+    .tease { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tease li:nth-child(even) { margin-top: 0; }
+    .tease li:nth-child(3n+2) { margin-top: var(--sp-4); }
+  }
+  @media (max-width: 640px) {
+    .bridge { grid-template-columns: minmax(0, 1fr); }
+    .bridge__step, .bridge__step:last-child { justify-content: center; text-align: center; min-height: 4rem; padding-inline: var(--sp-3); }
+    .bridge__step + .bridge__step { border-top: 0; }
+    .bridge__step + .bridge__step::before { display: none; }
+    .bridge__step.is-us { clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); padding-inline: var(--sp-3); }
+    .tease { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tease li:nth-child(n) { margin-top: 0; }
+    .tease li:nth-child(5) { display: none; }
   }
   @media (max-width: 520px) { .cs { grid-template-columns: minmax(0, 1fr); } }
 </style>

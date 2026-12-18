@@ -74,7 +74,7 @@ export function createRugby(canvas) {
     [5, 15, 55, 65].forEach((y) => { const [sx] = P([0, y]); ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, H); ctx.stroke(); });
     ctx.setLineDash([]);
     ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 2; ctx.strokeRect(1, 1, W - 2, H - 2);
-    ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.font = `500 ${Math.max(9, m(1.6))}px "Geist Mono", monospace`; ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.font = `500 ${Math.max(9, m(1.6))}px "Poppins", sans-serif`; ctx.textAlign = 'left';
     [[70, '22'], [42, 'HALFWAY']].forEach(([x, s]) => { const [, y] = P([x, 0]); ctx.fillText(s, m(1), y - m(0.8)); });
   };
 
@@ -109,7 +109,7 @@ export function createRugby(canvas) {
       const s = pop(i + 1); if (!s) return;
       const c = P(at(keys, Math.min(p, n === '14' ? TRY_AT : 99)));
       ctx.fillStyle = '#ff6157'; ctx.beginPath(); ctx.arc(...c, m(1.55) * s, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#010101'; ctx.font = `600 ${Math.max(8, m(1.45)) * s}px "Geist Mono", monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#010101'; ctx.font = `600 ${Math.max(8, m(1.45)) * s}px "Poppins", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(n, c[0], c[1] + 0.5);
     });
     // ball
@@ -125,7 +125,7 @@ export function createRugby(canvas) {
       const k = Math.min(1, sinceTry / 0.5);
       ctx.strokeStyle = `rgba(255,97,87,${1 - k})`; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(...c, m(2 + 9 * k), 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = '#ffffff'; ctx.font = `900 italic ${m(3.2)}px "Archivo Variable", sans-serif`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#ffffff'; ctx.font = `700 italic ${m(3.2)}px "Poppins", sans-serif`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
       ctx.globalAlpha = Math.min(1, sinceTry / 0.25); ctx.fillText('TRY', c[0] - m(3.2), c[1]); ctx.globalAlpha = 1;
     }
   };
